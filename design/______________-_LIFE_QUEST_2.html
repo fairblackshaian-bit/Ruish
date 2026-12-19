@@ -1,0 +1,407 @@
+<!DOCTYPE html><html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>LIFE QUEST - آمار و گزارش‌ها</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#ffe0dd",
+            "surface-container-low": "#1d192b",
+            "on-primary": "#3f2e00",
+            "on-surface": "#e7dff9",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-container": "#ac0c1c",
+            "on-background": "#e7dff9",
+            "secondary": "#4edea3",
+            "tertiary-container": "#ffbab4",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary": "#68000a",
+            "on-primary-fixed": "#251a00",
+            "on-tertiary-fixed-variant": "#930013",
+            "on-tertiary-fixed": "#410004",
+            "tertiary-fixed": "#ffdad7",
+            "on-surface-variant": "#d2c5b0",
+            "on-secondary-fixed": "#002113",
+            "primary": "#ffe4af",
+            "surface-container": "#211d2f",
+            "surface-tint": "#f0c04d",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb3ad",
+            "surface-container-highest": "#373246",
+            "surface-container-high": "#2c273a",
+            "error": "#ffb4ab",
+            "on-secondary": "#003824",
+            "on-primary-container": "#6d5100",
+            "secondary-container": "#00a572",
+            "surface-bright": "#3b364a",
+            "outline-variant": "#4e4635",
+            "on-primary-fixed-variant": "#5b4300",
+            "background": "#151123",
+            "surface-variant": "#373246",
+            "primary-container": "#f5c451",
+            "on-secondary-container": "#00311f",
+            "primary-fixed": "#ffdf9d",
+            "inverse-on-surface": "#322e41",
+            "inverse-primary": "#785a00",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#4edea3",
+            "surface": "#151123",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container-lowest": "#0f0b1d",
+            "primary-fixed-dim": "#f0c04d",
+            "outline": "#9b8f7c",
+            "inverse-surface": "#e7dff9",
+            "surface-dim": "#151123"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "timer-display": ["Vazirmatn"],
+            "body-lg": ["Vazirmatn"],
+            "headline-sm": ["Vazirmatn"],
+            "body-sm": ["Vazirmatn"],
+            "body-md": ["Vazirmatn"],
+            "label-md": ["Vazirmatn"],
+            "headline-lg": ["Vazirmatn"],
+            "label-lg": ["Vazirmatn"],
+            "headline-md": ["Vazirmatn"],
+            "label-sm": ["Vazirmatn"]
+          },
+          "fontSize": {
+            "timer-display": ["40px", { "lineHeight": "48px", "fontWeight": "800" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "38px", "fontWeight": "800" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #151123;
+      color: #e7dff9;
+    }
+    .arcane-glow-gold {
+      box-shadow: 0 0 18px rgba(245, 196, 81, 0.22);
+    }
+    .arcane-glow-emerald {
+      box-shadow: 0 0 16px rgba(78, 222, 163, 0.28);
+    }
+    .arcane-card-border {
+      border: 1px solid rgba(245, 196, 81, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-24 selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-low dark:bg-surface-container-low shadow-md shadow-surface-container-lowest/60">
+<div class="flex justify-between items-center w-full px-4 py-3 max-w-md mx-auto">
+<button aria-label="آواتار قهرمان" class="flex items-center gap-2 rounded-full p-1 hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<div class="w-9 h-9 rounded-full overflow-hidden border border-primary-container/50 bg-surface-container-highest flex items-center justify-center">
+<img alt="آواتار قهرمان" class="w-full h-full object-cover" data-alt="A dark fantasy RPG hero portrait avatar wearing an ornate obsidian and gold hood, glowing emerald eyes, mysterious arcane lighting, digital painting style in deep purple and gold tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7yTRFLSer8C_4E_EwxysjSHR11wD1ws5SuBv1za1Mcf8STahPg5t6G-U_U8c3plws_PTDe8wuJ1nTLAM9As2HdPR43cFNT9cu7ULpVA5otxYoUlk9eMRGJjMD5lN-gc6xAUuwSl4EOk4bK-mYWdaiEexJ3FBNypb27RiENm3n79QNo0-GoKXGjARJF_2_w0iA9q3j2axC6noyC_KRpL51exvFrnuuxEpViMmZaOmn">
+</div>
+</button>
+<h1 class="font-headline-md text-headline-md font-extrabold tracking-tight text-primary dark:text-primary">LIFE QUEST</h1>
+<button aria-label="نشان‌های افتخار" class="w-9 h-9 rounded-full flex items-center justify-center text-primary dark:text-primary hover:bg-surface-container-high transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="max-w-md mx-auto px-margin pt-space-md space-y-space-lg">
+<!-- Page Title & Period Filter -->
+<section class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">آمار و دستاوردها</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">گزارش پیشرفت قهرمان در مسیر مأموریت‌ها</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low p-1 rounded-xl arcane-card-border">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md transition-all" type="button">هفتگی</button>
+<button class="px-2.5 py-1 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all" type="button">ماهانه</button>
+</div>
+</section>
+<!-- 2x2 Key Stats Grid -->
+<section class="grid grid-cols-2 gap-gutter">
+<!-- Total XP -->
+<div class="bg-surface-container rounded-xl p-space-md arcane-card-border flex flex-col justify-between gap-space-sm hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-primary-container/15 text-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="auto_awesome" data-weight="fill" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</span>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary/10 px-2 py-0.5 rounded-full">+۱۲٪</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-primary tabular-nums">۱۴,۸۵۰</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">مجموع XP کسب‌شده</p>
+</div>
+</div>
+<!-- Total Quests -->
+<div class="bg-surface-container rounded-xl p-space-md arcane-card-border flex flex-col justify-between gap-space-sm hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="task_alt">task_alt</span>
+</span>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary/10 px-2 py-0.5 rounded-full">+۸٪</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface tabular-nums">۱۲۸</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">مأموریت‌های انجام‌شده</p>
+</div>
+</div>
+<!-- Focus Hours -->
+<div class="bg-surface-container rounded-xl p-space-md arcane-card-border flex flex-col justify-between gap-space-sm hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-tertiary/15 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="hourglass_top">hourglass_top</span>
+</span>
+<span class="font-label-sm text-label-sm text-primary-container bg-primary-container/10 px-2 py-0.5 rounded-full">۴۲.۵ ساعت</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface tabular-nums">۴۲.۵</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ساعات تمرکز عمیق</p>
+</div>
+</div>
+<!-- Levels Gained -->
+<div class="bg-surface-container rounded-xl p-space-md arcane-card-border flex flex-col justify-between gap-space-sm hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between">
+<span class="w-8 h-8 rounded-lg bg-primary/15 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]" data-icon="shield" data-weight="fill" style="font-variation-settings: 'FILL' 1;">shield</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-highest px-2 py-0.5 rounded-full">رتبه طلایی</span>
+</div>
+<div>
+<p class="font-headline-md text-headline-md text-on-surface tabular-nums">۱۸</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">لول‌های کسب‌شده</p>
+</div>
+</div>
+</section>
+<!-- Special Streak & Records Card -->
+<section class="bg-surface-container-low rounded-xl p-space-md arcane-card-border arcane-glow-gold relative overflow-hidden">
+<div class="flex items-start justify-between mb-space-md">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[28px]" data-icon="local_fire_department" data-weight="fill" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-lg text-headline-lg text-primary tabular-nums">۹ روز</span>
+<span class="font-label-sm text-label-sm bg-secondary/15 text-secondary px-2 py-0.5 rounded-full">فعال</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">استریک فعلی (روزهای متوالی)</p>
+</div>
+</div>
+<div class="text-left bg-surface-container px-3 py-1.5 rounded-lg border border-outline-variant/40">
+<p class="font-label-sm text-label-sm text-on-surface-variant">طولانی‌ترین رکورد</p>
+<p class="font-label-lg text-label-lg text-primary tabular-nums">۲۱ روز</p>
+</div>
+</div>
+<!-- Progress to Next Milestone -->
+<div class="space-y-2 bg-surface-container p-3 rounded-lg">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface">پاداش رکورد بعدی: ۱۴ روز</span>
+<span class="font-label-md text-label-md text-secondary flex items-center gap-1">
+<span>+۲۰۰ XP</span>
+<span class="material-symbols-outlined text-[14px]" data-icon="bolt">bolt</span>
+</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full arcane-glow-emerald transition-all duration-500" style="width: 64%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">فقط ۵ روز دیگر تا باز کردن صندوقچه پاداش!</p>
+</div>
+</section>
+<!-- Activity Heatmap -->
+<section class="bg-surface-container rounded-xl p-space-md arcane-card-border space-y-space-sm">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">تقویم فعالیت روزانه</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">۲۸ روز گذشته</p>
+</div>
+<div class="flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
+<span>کم</span>
+<span class="w-2.5 h-2.5 rounded-sm bg-surface-container-highest"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container/35"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container/70"></span>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span>
+<span>زیاد</span>
+</div>
+</div>
+<!-- 7-column RTL Heatmap Grid -->
+<div class="grid grid-cols-7 gap-2 pt-2">
+<!-- Day headers -->
+<span class="text-center font-label-sm text-label-sm text-on-surface-variant">ش</span>
+<span class="text-center font-label-sm text-label-sm text-on-surface-variant">ی</span>
+<span class="text-center font-label-sm text-label-sm text-on-surface-variant">د</span>
+<span class="text-center font-label-sm text-label-sm text-on-surface-variant">س</span>
+<span class="text-center font-label-sm text-label-sm text-on-surface-variant">چ</span>
+<span class="text-center font-label-sm text-label-sm text-on-surface-variant">پ</span>
+<span class="text-center font-label-sm text-label-sm text-on-surface-variant">ج</span>
+<!-- Week 1 -->
+<div class="aspect-square rounded bg-surface-container-highest"></div>
+<div class="aspect-square rounded bg-primary-container/35"></div>
+<div class="aspect-square rounded bg-primary-container/70"></div>
+<div class="aspect-square rounded bg-surface-container-highest"></div>
+<div class="aspect-square rounded bg-primary-container/35"></div>
+<div class="aspect-square rounded bg-primary-container"></div>
+<div class="aspect-square rounded bg-primary-container/70"></div>
+<!-- Week 2 -->
+<div class="aspect-square rounded bg-primary-container/70"></div>
+<div class="aspect-square rounded bg-primary-container"></div>
+<div class="aspect-square rounded bg-surface-container-highest"></div>
+<div class="aspect-square rounded bg-primary-container/35"></div>
+<div class="aspect-square rounded bg-primary-container/70"></div>
+<div class="aspect-square rounded bg-surface-container-highest"></div>
+<div class="aspect-square rounded bg-surface-container-highest"></div>
+<!-- Week 3 -->
+<div class="aspect-square rounded bg-primary-container/35"></div>
+<div class="aspect-square rounded bg-primary-container/70"></div>
+<div class="aspect-square rounded bg-primary-container"></div>
+<div class="aspect-square rounded bg-primary-container"></div>
+<div class="aspect-square rounded bg-primary-container/70"></div>
+<div class="aspect-square rounded bg-primary-container/35"></div>
+<div class="aspect-square rounded bg-primary-container"></div>
+<!-- Week 4 (Current Streak) -->
+<div class="aspect-square rounded bg-primary-container"></div>
+<div class="aspect-square rounded bg-primary-container/70"></div>
+<div class="aspect-square rounded bg-primary-container"></div>
+<div class="aspect-square rounded bg-primary-container arcane-glow-gold ring-1 ring-primary"></div>
+<div class="aspect-square rounded bg-surface-container-low border border-outline-variant/40"></div>
+<div class="aspect-square rounded bg-surface-container-low border border-outline-variant/40"></div>
+<div class="aspect-square rounded bg-surface-container-low border border-outline-variant/40"></div>
+</div>
+</section>
+<!-- Weekly XP & Tasks Bar Chart -->
+<section class="bg-surface-container rounded-xl p-space-md arcane-card-border space-y-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">نمودار پیشرفت هفتگی</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">میزان XP و مأموریت‌های روزانه</p>
+</div>
+<div class="flex items-center gap-3 font-label-sm text-label-sm">
+<span class="flex items-center gap-1 text-primary-container">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+            XP
+          </span>
+<span class="flex items-center gap-1 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+            مأموریت
+          </span>
+</div>
+</div>
+<!-- Bar Chart -->
+<div class="h-44 flex items-end justify-between gap-2 pt-4 pb-1 border-b border-outline-variant/40">
+<!-- Sat -->
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full flex items-end justify-center gap-1 h-32">
+<div class="w-2.5 bg-primary-container rounded-t-md transition-all duration-300 group-hover:brightness-110" style="height: 65%;"></div>
+<div class="w-2.5 bg-secondary rounded-t-md transition-all duration-300 group-hover:brightness-110" style="height: 50%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">شنبه</span>
+</div>
+<!-- Sun -->
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full flex items-end justify-center gap-1 h-32">
+<div class="w-2.5 bg-primary-container rounded-t-md transition-all duration-300 group-hover:brightness-110" style="height: 85%;"></div>
+<div class="w-2.5 bg-secondary rounded-t-md transition-all duration-300 group-hover:brightness-110" style="height: 70%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">یک</span>
+</div>
+<!-- Mon -->
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full flex items-end justify-center gap-1 h-32">
+<div class="w-2.5 bg-primary-container rounded-t-md transition-all duration-300 group-hover:brightness-110" style="height: 45%;"></div>
+<div class="w-2.5 bg-secondary rounded-t-md transition-all duration-300 group-hover:brightness-110" style="height: 40%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">دو</span>
+</div>
+<!-- Tue -->
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full flex items-end justify-center gap-1 h-32">
+<div class="w-2.5 bg-primary-container rounded-t-md arcane-glow-gold transition-all duration-300 group-hover:brightness-110" style="height: 95%;"></div>
+<div class="w-2.5 bg-secondary rounded-t-md arcane-glow-emerald transition-all duration-300 group-hover:brightness-110" style="height: 85%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">سه</span>
+</div>
+<!-- Wed -->
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full flex items-end justify-center gap-1 h-32">
+<div class="w-2.5 bg-primary-container/30 rounded-t-md" style="height: 20%;"></div>
+<div class="w-2.5 bg-secondary/30 rounded-t-md" style="height: 15%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">چهار</span>
+</div>
+<!-- Thu -->
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full flex items-end justify-center gap-1 h-32">
+<div class="w-2.5 bg-primary-container/30 rounded-t-md" style="height: 20%;"></div>
+<div class="w-2.5 bg-secondary/30 rounded-t-md" style="height: 15%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">پنج</span>
+</div>
+<!-- Fri -->
+<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group">
+<div class="w-full flex items-end justify-center gap-1 h-32">
+<div class="w-2.5 bg-primary-container/30 rounded-t-md" style="height: 20%;"></div>
+<div class="w-2.5 bg-secondary/30 rounded-t-md" style="height: 15%;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">جمعه</span>
+</div>
+</div>
+</section>
+<section class="bg-surface-container rounded-xl p-space-md arcane-card-border space-y-space-md"><div class="flex items-start justify-between gap-2"><div><h3 class="font-headline-sm text-headline-sm text-on-surface">نمودار تغییرات حال روزانه و ارتباط با فعالیت</h3><p class="font-body-sm text-body-sm text-on-surface-variant">روند حال روزانه در کنار مأموریت‌های تکمیل‌شده</p></div><span class="flex items-center gap-1 font-label-sm text-label-sm text-primary bg-primary-container/15 border border-primary-container/40 px-2.5 py-1 rounded-full shrink-0"><span class="material-symbols-outlined text-[14px]" data-icon="lock">lock</span><span>خصوصی</span></span></div><div class="flex flex-wrap items-center gap-2 font-label-sm text-label-sm text-on-surface-variant bg-surface-container-low p-2.5 rounded-lg border border-outline-variant/40"><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span>عالی</span><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary-container"></span>خوب</span><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-on-surface-variant"></span>معمولی</span><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-tertiary-container"></span>خسته</span><span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span>روز سختی دارم</span></div><div class="h-44 flex items-end justify-between gap-2 pt-4 pb-1 border-b border-outline-variant/40"><div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><span class="font-label-sm text-label-sm text-secondary tabular-nums">۵</span><div class="w-full flex flex-col items-center justify-end gap-1 h-28"><span class="w-2.5 h-2.5 rounded-full bg-primary-container" title="خوب"></span><div class="w-3 bg-secondary/80 rounded-t-md" style="height: 62%;"></div></div><span class="font-label-sm text-label-sm text-on-surface-variant">شنبه</span></div><div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><span class="font-label-sm text-label-sm text-secondary tabular-nums">۷</span><div class="w-full flex flex-col items-center justify-end gap-1 h-28"><span class="w-2.5 h-2.5 rounded-full bg-secondary arcane-glow-emerald" title="عالی"></span><div class="w-3 bg-secondary rounded-t-md" style="height: 85%;"></div></div><span class="font-label-sm text-label-sm text-on-surface-variant">یک</span></div><div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">۳</span><div class="w-full flex flex-col items-center justify-end gap-1 h-28"><span class="w-2.5 h-2.5 rounded-full bg-on-surface-variant" title="معمولی"></span><div class="w-3 bg-secondary/60 rounded-t-md" style="height: 40%;"></div></div><span class="font-label-sm text-label-sm text-on-surface-variant">دو</span></div><div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><span class="font-label-sm text-label-sm text-secondary tabular-nums">۸</span><div class="w-full flex flex-col items-center justify-end gap-1 h-28"><span class="w-2.5 h-2.5 rounded-full bg-secondary arcane-glow-emerald" title="عالی"></span><div class="w-3 bg-secondary rounded-t-md arcane-glow-emerald" style="height: 95%;"></div></div><span class="font-label-sm text-label-sm text-primary font-bold">سه</span></div><div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">۲</span><div class="w-full flex flex-col items-center justify-end gap-1 h-28"><span class="w-2.5 h-2.5 rounded-full bg-tertiary-container" title="خسته"></span><div class="w-3 bg-secondary/40 rounded-t-md" style="height: 25%;"></div></div><span class="font-label-sm text-label-sm text-on-surface-variant">چهار</span></div><div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">۱</span><div class="w-full flex flex-col items-center justify-end gap-1 h-28"><span class="w-2.5 h-2.5 rounded-full bg-error" title="روز سختی دارم"></span><div class="w-3 bg-secondary/30 rounded-t-md" style="height: 15%;"></div></div><span class="font-label-sm text-label-sm text-on-surface-variant">پنج</span></div><div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"><span class="font-label-sm text-label-sm text-secondary tabular-nums">۴</span><div class="w-full flex flex-col items-center justify-end gap-1 h-28"><span class="w-2.5 h-2.5 rounded-full bg-primary-container" title="خوب"></span><div class="w-3 bg-secondary/75 rounded-t-md" style="height: 50%;"></div></div><span class="font-label-sm text-label-sm text-on-surface-variant">جمعه</span></div></div><div class="flex items-center gap-2 bg-surface-container-low px-3 py-2 rounded-lg border border-outline-variant/40 text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-[16px] text-primary" data-icon="visibility_off">visibility_off</span><span>اطلاعات این بخش کاملاً خصوصی است و فقط برای شما نمایش داده می‌شود.</span></div></section></main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-low dark:bg-surface-container-low shadow-[0_-4px_20px_rgba(15,11,29,0.7)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">داشبورد</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-sm text-label-sm mt-0.5">مأموریت‌ها</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-sm text-label-sm mt-0.5">تایمر</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-label-sm text-label-sm mt-0.5">فروشگاه</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container-high text-primary dark:text-primary rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart" data-weight="fill" style="font-variation-settings: 'FILL' 1;">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-0.5">آمار</span>
+</a>
+</nav>
+
+
+</body></html>

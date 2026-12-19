@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>LIFE QUEST | مأموریت‌ها</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#ffe0dd",
+            "surface-container-low": "#1d192b",
+            "on-primary": "#3f2e00",
+            "on-surface": "#e7dff9",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-container": "#ac0c1c",
+            "on-background": "#e7dff9",
+            "secondary": "#4edea3",
+            "tertiary-container": "#ffbab4",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary": "#68000a",
+            "on-primary-fixed": "#251a00",
+            "on-tertiary-fixed-variant": "#930013",
+            "on-tertiary-fixed": "#410004",
+            "tertiary-fixed": "#ffdad7",
+            "on-surface-variant": "#d2c5b0",
+            "on-secondary-fixed": "#002113",
+            "primary": "#ffe4af",
+            "surface-container": "#211d2f",
+            "surface-tint": "#f0c04d",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb3ad",
+            "surface-container-highest": "#373246",
+            "surface-container-high": "#2c273a",
+            "error": "#ffb4ab",
+            "on-secondary": "#003824",
+            "on-primary-container": "#6d5100",
+            "secondary-container": "#00a572",
+            "surface-bright": "#3b364a",
+            "outline-variant": "#4e4635",
+            "on-primary-fixed-variant": "#5b4300",
+            "background": "#151123",
+            "surface-variant": "#373246",
+            "primary-container": "#f5c451",
+            "on-secondary-container": "#00311f",
+            "primary-fixed": "#ffdf9d",
+            "inverse-on-surface": "#322e41",
+            "inverse-primary": "#785a00",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#4edea3",
+            "surface": "#151123",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container-lowest": "#0f0b1d",
+            "primary-fixed-dim": "#f0c04d",
+            "outline": "#9b8f7c",
+            "inverse-surface": "#e7dff9",
+            "surface-dim": "#151123"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "timer-display": ["Vazirmatn"],
+            "body-lg": ["Vazirmatn"],
+            "headline-sm": ["Vazirmatn"],
+            "body-sm": ["Vazirmatn"],
+            "body-md": ["Vazirmatn"],
+            "label-md": ["Vazirmatn"],
+            "headline-lg": ["Vazirmatn"],
+            "label-lg": ["Vazirmatn"],
+            "headline-md": ["Vazirmatn"],
+            "label-sm": ["Vazirmatn"]
+          },
+          "fontSize": {
+            "timer-display": ["40px", { "lineHeight": "48px", "fontWeight": "800" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "38px", "fontWeight": "800" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #151123;
+      color: #e7dff9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .arcane-gold-border {
+      border: 1px solid rgba(245, 196, 81, 0.22);
+    }
+    .arcane-glow-emerald {
+      box-shadow: 0 0 16px rgba(78, 222, 163, 0.35);
+    }
+    .arcane-glow-gold {
+      box-shadow: 0 0 18px rgba(245, 196, 81, 0.35);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes floatUpFade {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.9);
+      }
+      20% {
+        opacity: 1;
+        transform: translateY(0) scale(1.05);
+      }
+      80% {
+        opacity: 1;
+        transform: translateY(-28px) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-48px) scale(0.95);
+      }
+    }
+    .xp-float-anim {
+      animation: floatUpFade 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-24 selection:bg-primary-container selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 docked full-width top-0 bg-surface-container-low dark:bg-surface-container-low flex justify-between items-center w-full px-4 py-3 shadow-md shadow-surface-container-lowest/60">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high arcane-gold-border flex items-center justify-center overflow-hidden shrink-0">
+<img alt="آواتار قهرمان" class="w-full h-full object-cover" data-alt="A dark fantasy RPG hero portrait featuring an arcane mage-knight wearing obsidian armor with glowing golden runes, dramatic studio lighting against a deep midnight purple background, digital concept art style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHBpXGbZjsJqcNT4_k9rK2dwnKUcRoDpY3gltLPe3FXr2rY-_SujGhPa2fTVVsY7TsGU7AHBxThmB1ifvt538RjolYlhHoM5SQKVo5blaVXLhLcuNLnM79X2mpiidciKXjL5yCq58JyzZ-8PlaSjP45oQD0bcqhxyGb6OWPyuRKqmz9CL1nowH8QF_jVtFiRkvxppCN2TEIMFKKNFis5eCd6mKsDhuQhzfcknqcnq4"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary dark:text-primary tracking-tight leading-none">LIFE QUEST</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">قهرمان سطح <span id="header-level">۱</span></span>
+</div>
+</div>
+<button aria-label="دستاوردها" class="w-10 h-10 rounded-xl bg-surface-container hover:bg-surface-container-high dark:hover:bg-surface-container-high flex items-center justify-center text-primary dark:text-primary active:scale-95 transition-all duration-200 arcane-gold-border" id="hero-badge-btn" type="button">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="max-w-2xl mx-auto px-4 pt-4 space-y-5">
+<!-- Hero XP & Quest Summary Bento Card -->
+<section class="bg-surface-container-low rounded-xl p-4 arcane-gold-border relative overflow-hidden">
+<div class="flex items-center justify-between mb-3">
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">تالار مأموریت‌ها</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">وظایف روزانه را فتح کن و XP به دست آور</p>
+</div>
+<div class="flex items-center gap-1.5 bg-surface-container-high px-3 py-1.5 rounded-full arcane-gold-border">
+<span class="material-symbols-outlined text-primary-container text-base" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-label-lg text-label-lg text-primary" id="total-xp-display">0 XP</span>
+</div>
+</div>
+<!-- Glowing Emerald XP Progress Bar -->
+<div class="space-y-1.5">
+<div class="flex justify-between items-center font-label-sm text-label-sm text-on-surface-variant">
+<span>پیشرفت سطح <span id="bar-level">۱</span></span>
+<span id="xp-progress-text">0 / 100 XP</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full arcane-glow-emerald transition-all duration-500" id="xp-progress-bar" style="width: 0%;"></div>
+</div>
+</div>
+<!-- Quick Stats Row -->
+<div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-outline-variant/30">
+<div class="bg-surface-container rounded-lg p-2.5 text-center">
+<div class="font-headline-sm text-headline-sm text-on-surface" id="stat-total">0</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">کل مأموریت‌ها</div>
+</div>
+<div class="bg-surface-container rounded-lg p-2.5 text-center">
+<div class="font-headline-sm text-headline-sm text-primary-container" id="stat-active">0</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">در انتظار فتح</div>
+</div>
+<div class="bg-surface-container rounded-lg p-2.5 text-center">
+<div class="font-headline-sm text-headline-sm text-secondary" id="stat-completed">0</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">تکمیل شده</div>
+</div>
+</div>
+</section>
+<!-- Quest Type Filter Tabs -->
+<section aria-label="فیلتر نوع مأموریت" class="space-y-3">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="type-tabs">
+<button class="type-tab px-4 py-2 rounded-xl font-label-md text-label-md whitespace-nowrap transition-all duration-200 bg-primary-container text-on-primary font-bold" data-type="all" type="button">همه</button>
+<button class="type-tab px-4 py-2 rounded-xl font-label-md text-label-md whitespace-nowrap transition-all duration-200 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high" data-type="normal" type="button">عادی</button>
+<button class="type-tab px-4 py-2 rounded-xl font-label-md text-label-md whitespace-nowrap transition-all duration-200 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high" data-type="timed" type="button">زمان‌دار</button>
+<button class="type-tab px-4 py-2 rounded-xl font-label-md text-label-md whitespace-nowrap transition-all duration-200 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high" data-type="recurring" type="button">تکرارشونده</button>
+</div>
+<!-- Difficulty Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="difficulty-filters">
+<button class="diff-chip px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all border border-primary-container/50 bg-surface-container-high text-primary" data-diff="all" type="button">همه سطوح</button>
+<button class="diff-chip px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all border border-secondary/30 bg-secondary/10 text-secondary hover:bg-secondary/20" data-diff="easy" type="button">آسان</button>
+<button class="diff-chip px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all border border-primary-fixed/30 bg-primary-fixed/10 text-primary-fixed hover:bg-primary-fixed/20" data-diff="medium" type="button">متوسط</button>
+<button class="diff-chip px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all border border-tertiary-fixed-dim/30 bg-tertiary-fixed-dim/10 text-tertiary-fixed-dim hover:bg-tertiary-fixed-dim/20" data-diff="hard" type="button">سخت</button>
+<button class="diff-chip px-3 py-1.5 rounded-full font-label-sm text-label-sm whitespace-nowrap transition-all border border-primary-container/40 bg-error-container/30 text-primary-container hover:bg-error-container/50" data-diff="legendary" type="button">افسانه‌ای</button>
+</div>
+</section>
+<!-- Quest List Container -->
+<section aria-live="polite" class="space-y-3" id="quest-list">
+<!-- Quests injected by JavaScript -->
+</section>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button aria-label="ساخت مأموریت جدید" class="fixed left-4 bottom-20 z-40 w-14 h-14 rounded-full bg-primary-container text-on-primary flex items-center justify-center arcane-glow-gold active:scale-95 transition-all duration-200 hover:bg-primary" id="open-create-modal-btn" type="button">
+<span class="material-symbols-outlined text-2xl font-bold" data-icon="add">add</span>
+</button>
+<!-- XP Floating Notification Container -->
+<div class="fixed inset-x-0 top-20 z-50 flex flex-col items-center pointer-events-none gap-2" id="xp-toast-container"></div>
+<!-- Create / Edit Quest Modal -->
+<div class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-0 sm:p-4" id="quest-modal">
+<div class="bg-surface-container-low w-full max-w-lg rounded-t-xl sm:rounded-xl arcane-gold-border max-h-[795px] overflow-y-auto p-5 space-y-4 shadow-2xl">
+<div class="flex items-center justify-between border-b border-outline-variant/40 pb-3">
+<h2 class="font-headline-sm text-headline-sm text-primary" id="modal-title">ساخت مأموریت جدید</h2>
+<button class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="close">close</span>
+</button>
+</div>
+<form class="space-y-4" id="quest-form">
+<input id="quest-id" type="hidden"/>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="quest-title">نام مأموریت *</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 outline-none" id="quest-title" placeholder="مثلاً: مطالعه زبان انگلیسی" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="quest-desc">توضیحات</label>
+<textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 outline-none" id="quest-desc" placeholder="جزئیات مأموریت..." rows="2"></textarea>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="quest-category">دسته‌بندی</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 outline-none" id="quest-category">
+<option value="یادگیری">یادگیری</option>
+<option value="سلامت">سلامت</option>
+<option value="کار">کار</option>
+<option value="خلاقیت">خلاقیت</option>
+<option value="شخصی">شخصی</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="quest-xp">میزان XP *</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 outline-none" id="quest-xp" max="1000" min="5" required="" type="number" value="50"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="quest-difficulty">درجه سختی</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 outline-none" id="quest-difficulty">
+<option value="easy">آسان</option>
+<option value="medium">متوسط</option>
+<option value="hard">سخت</option>
+<option value="legendary">افسانه‌ای</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="quest-type">نوع مأموریت</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 outline-none" id="quest-type">
+<option value="normal">عادی</option>
+<option value="timed">زمان‌دار</option>
+<option value="recurring">تکرارشونده</option>
+</select>
+</div>
+</div>
+<!-- Conditional Timed Duration -->
+<div class="hidden" id="timed-options">
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="quest-duration">مدت زمان (دقیقه)</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 outline-none" id="quest-duration" max="240" min="1" type="number" value="30"/>
+</div>
+<!-- Conditional Recurring Frequency -->
+<div class="hidden" id="recurring-options">
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="quest-recurrence">بازه تکرار</label>
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2.5 font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-0 outline-none" id="quest-recurrence">
+<option value="روزانه">روزانه</option>
+<option value="هفتگی">هفتگی</option>
+<option value="ماهانه">ماهانه</option>
+</select>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1" for="quest-date">تاریخ</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-2 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary-container outline-none" id="quest-date" type="date"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1" for="quest-start">ساعت شروع</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-2 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary-container outline-none" id="quest-start" type="time"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1" for="quest-end">ساعت پایان</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-2 py-2 font-body-sm text-body-sm text-on-surface focus:border-primary-container outline-none" id="quest-end" type="time"/>
+</div>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<button class="flex-1 bg-primary-container text-on-primary font-label-lg text-label-lg py-3 rounded-xl hover:bg-primary active:scale-95 transition-all" type="submit">ذخیره مأموریت</button>
+<button class="px-5 py-3 rounded-xl bg-surface-container-high text-on-surface font-label-lg text-label-lg arcane-gold-border active:scale-95 transition-all" id="cancel-modal-btn" type="button">انصراف</button>
+</div>
+</form>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav aria-label="ناوبری اصلی" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 docked full-width bottom-0 bg-surface-container-low dark:bg-surface-container-low shadow-[0_-4px_20px_rgba(15,11,29,0.85)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#dashboard">
+<span class="material-symbols-outlined text-xl" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">داشبورد</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container-high text-primary dark:text-primary rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#quests">
+<span class="material-symbols-outlined text-xl" data-icon="assignment" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span class="font-label-sm text-label-sm mt-0.5">مأموریت‌ها</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#timer">
+<span class="material-symbols-outlined text-xl" data-icon="timer">timer</span>
+<span class="font-label-sm text-label-sm mt-0.5">تایمر</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#shop">
+<span class="material-symbols-outlined text-xl" data-icon="storefront">storefront</span>
+<span class="font-label-sm text-label-sm mt-0.5">فروشگاه</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#stats">
+<span class="material-symbols-outlined text-xl" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-0.5">آمار</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const STORAGE_KEYS = {
+        QUESTS: 'lifequest_quests_v1',
+        XP: 'lifequest_xp_v1'
+      };
+
+      const DIFFICULTY_META = {
+        easy: { label: 'آسان', classes: 'bg-secondary/15 text-secondary border border-secondary/30' },
+        medium: { label: 'متوسط', classes: 'bg-primary-fixed/15 text-primary-fixed border border-primary-fixed/30' },
+        hard: { label: 'سخت', classes: 'bg-tertiary-fixed-dim/15 text-tertiary-fixed-dim border border-tertiary-fixed-dim/30' },
+        legendary: { label: 'افسانه‌ای', classes: 'bg-error-container/40 text-primary-container border border-primary-container/50' }
+      };
+
+      const TYPE_LABELS = {
+        normal: 'عادی',
+        timed: 'زمان‌دار',
+        recurring: 'تکرارشونده'
+      };
+
+      const DEFAULT_QUESTS = [
+        {
+          id: 'q1',
+          title: 'مطالعه زبان انگلیسی',
+          description: 'تمرین لغات و گرامر با تمرکز کامل',
+          category: 'یادگیری',
+          xp: 50,
+          difficulty: 'medium',
+          type: 'timed',
+          durationMinutes: 30,
+          remainingSeconds: 1800,
+          elapsedSeconds: 0,
+          timerRunning: false,
+          status: 'pending',
+          date: new Date().toISOString().split('T')[0],
+          startTime: '18:00',
+          endTime: '18:30'
+        },
+        {
+          id: 'q2',
+          title: 'نوشیدن ۸ لیوان آب',
+          description: 'حفظ سلامت و انرژی بدن در طول روز',
+          category: 'سلامت',
+          xp: 25,
+          difficulty: 'easy',
+          type: 'recurring',
+          recurrence: 'روزانه',
+          status: 'pending',
+          date: new Date().toISOString().split('T')[0],
+          startTime: '',
+          endTime: ''
+        },
+        {
+          id: 'q3',
+          title: 'تکمیل گزارش پروژه',
+          description: 'نهایی‌سازی مستندات فنی و ارسال برای تیم',
+          category: 'کار',
+          xp: 120,
+          difficulty: 'hard',
+          type: 'normal',
+          status: 'pending',
+          date: new Date().toISOString().split('T')[0],
+          startTime: '10:00',
+          endTime: '12:00'
+        },
+        {
+          id: 'q4',
+          title: 'فتح کتابخانه باستانی (مطالعه عمیق)',
+          description: 'خواندن ۵۰ صفحه کتاب تخصصی بدون حواس‌پرتی',
+          category: 'یادگیری',
+          xp: 250,
+          difficulty: 'legendary',
+          type: 'normal',
+          status: 'completed',
+          date: new Date().toISOString().split('T')[0],
+          startTime: '',
+          endTime: ''
+        }
+      ];
+
+      let quests = JSON.parse(localStorage.getItem(STORAGE_KEYS.QUESTS) || 'null') || DEFAULT_QUESTS;
+      let totalXP = parseInt(localStorage.getItem(STORAGE_KEYS.XP) || '250', 10);
+      let activeTypeFilter = 'all';
+      let activeDiffFilter = 'all';
+      let timerInterval = null;
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEYS.QUESTS, JSON.stringify(quests));
+        localStorage.setItem(STORAGE_KEYS.XP, String(totalXP));
+      }
+
+      function toPersianDigits(num) {
+        const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+        return String(num).replace(/\d/g, d => persianDigits[d]);
+      }
+
+      function formatSeconds(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        const mm = String(m).padStart(2, '0');
+        const ss = String(s).padStart(2, '0');
+        return toPersianDigits(`${mm}:${ss}`);
+      }
+
+      function showXPToast(xpAmount) {
+        const container = document.getElementById('xp-toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'xp-float-anim bg-surface-container-high text-secondary border border-secondary/40 px-4 py-2 rounded-full font-headline-sm text-headline-sm arcane-glow-emerald flex items-center gap-2';
+        toast.innerHTML = `<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">bolt</span><span>+${toPersianDigits(xpAmount)} XP دریافت شد!</span>`;
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 1600);
+      }
+
+      function updateHeaderAndStats() {
+        const level = Math.floor(totalXP / 100) + 1;
+        const currentLevelXP = totalXP % 100;
+
+        document.getElementById('header-level').textContent = toPersianDigits(level);
+        document.getElementById('bar-level').textContent = toPersianDigits(level);
+        document.getElementById('total-xp-display').textContent = `${toPersianDigits(totalXP)} XP`;
+        document.getElementById('xp-progress-text').textContent = `${toPersianDigits(currentLevelXP)} / ۱۰۰ XP`;
+        document.getElementById('xp-progress-bar').style.width = `${currentLevelXP}%`;
+
+        const completedCount = quests.filter(q => q.status === 'completed').length;
+        const activeCount = quests.length - completedCount;
+
+        document.getElementById('stat-total').textContent = toPersianDigits(quests.length);
+        document.getElementById('stat-active').textContent = toPersianDigits(activeCount);
+        document.getElementById('stat-completed').textContent = toPersianDigits(completedCount);
+      }
+
+      function awardXP(amount) {
+        totalXP += amount;
+        saveState();
+        updateHeaderAndStats();
+        showXPToast(amount);
+      }
+
+      function renderQuests() {
+        const listEl = document.getElementById('quest-list');
+        const filtered = quests.filter(q => {
+          const typeMatch = activeTypeFilter === 'all' || q.type === activeTypeFilter;
+          const diffMatch = activeDiffFilter === 'all' || q.difficulty === activeDiffFilter;
+          return typeMatch && diffMatch;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="bg-surface-container-low rounded-xl p-8 text-center arcane-gold-border">
+              <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-2">explore_off</span>
+              <p class="font-body-md text-body-md text-on-surface-variant">هیچ مأموریتی با این فیلتر یافت نشد.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(q => {
+          const diff = DIFFICULTY_META[q.difficulty] || DIFFICULTY_META.easy;
+          const isCompleted = q.status === 'completed';
+          const isInProgress = q.status === 'in_progress' || q.timerRunning;
+          const statusLabel = isCompleted ? 'تکمیل شده' : (isInProgress ? 'در حال انجام' : 'انجام نشده');
+          const statusClass = isCompleted
+            ? 'text-secondary bg-secondary/10'
+            : (isInProgress ? 'text-primary-container bg-primary-container/15' : 'text-on-surface-variant bg-surface-container-high');
+
+          let timedControls = '';
+          if (q.type === 'timed' && !isCompleted) {
+            const totalSec = (q.durationMinutes || 30) * 60;
+            const remaining = q.remainingSeconds !== undefined ? q.remainingSeconds : totalSec;
+            const elapsed = q.elapsedSeconds || 0;
+
+            timedControls = `
+              <div class="mt-3 pt-3 border-t border-outline-variant/30 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                  <div class="font-label-lg text-label-lg text-primary-container tabular-nums">
+                    باقی‌مانده: <span id="rem-${q.id}">${formatSeconds(remaining)}</span>
+                  </div>
+                  <div class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">
+                    سپری‌شده: <span id="elap-${q.id}">${formatSeconds(elapsed)}</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${!q.timerRunning ? `
+                    <button type="button" onclick="window.questActions.startTimer('${q.id}')" class="px-3 py-1.5 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-all">
+                      <span class="material-symbols-outlined text-base">play_arrow</span>START
+                    </button>
+                  ` : `
+                    <button type="button" onclick="window.questActions.pauseTimer('${q.id}')" class="px-3 py-1.5 rounded-lg bg-surface-container-high text-primary font-label-md text-label-md flex items-center gap-1 arcane-gold-border active:scale-95 transition-all">
+                      <span class="material-symbols-outlined text-base">pause</span>توقف موقت
+                    </button>
+                  `}
+                  ${(q.timerRunning || elapsed > 0) ? `
+                    <button type="button" onclick="window.questActions.cancelTimer('${q.id}')" class="px-2.5 py-1.5 rounded-lg bg-error-container/40 text-error font-label-md text-label-md active:scale-95 transition-all">لغو</button>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <article class="bg-surface-container-low rounded-xl p-4 arcane-gold-border transition-all ${isCompleted ? 'opacity-70' : ''}">
+              <div class="flex items-start gap-3">
+                <!-- Completion Checkbox (Right side in RTL) -->
+                ${q.type !== 'timed' ? `
+                  <button type="button" onclick="window.questActions.toggleComplete('${q.id}')" class="mt-0.5 w-6 h-6 rounded-md border-2 flex items-center justify-center shrink-0 transition-all ${isCompleted ? 'bg-secondary border-secondary text-on-secondary arcane-glow-emerald' : 'border-outline hover:border-primary-container'}" aria-label="تکمیل مأموریت">
+                    ${isCompleted ? '<span class="material-symbols-outlined text-base font-bold">check</span>' : ''}
+                  </button>
+                ` : `
+                  <div class="mt-0.5 w-6 h-6 rounded-md bg-surface-container-high flex items-center justify-center shrink-0 text-primary-container">
+                    <span class="material-symbols-outlined text-base">${isCompleted ? 'check_circle' : 'timer'}</span>
+                  </div>
+                `}
+
+                <!-- Quest Content -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-headline-sm text-headline-sm text-on-surface ${isCompleted ? 'line-through text-on-surface-variant' : ''}">${q.title}</h3>
+                    <span class="font-label-sm text-label-sm px-2.5 py-0.5 rounded-full shrink-0 ${diff.classes}">${diff.label}</span>
+                  </div>
+
+                  ${q.description ? `<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">${q.description}</p>` : ''}
+
+                  <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                    <span class="font-label-sm text-label-sm text-secondary bg-secondary/10 px-2 py-0.5 rounded-md">+${toPersianDigits(q.xp)} XP</span>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-md">${q.category}</span>
+                    <span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-md">${TYPE_LABELS[q.type]}${q.recurrence ? ` (${q.recurrence})` : ''}</span>
+                    <span class="font-label-sm text-label-sm px-2 py-0.5 rounded-md ${statusClass}">${statusLabel}</span>
+                  </div>
+                </div>
+
+                <!-- Edit / Delete Actions -->
+                <div class="flex flex-col gap-1 shrink-0">
+                  <button type="button" onclick="window.questActions.editQuest('${q.id}')" class="w-7 h-7 rounded-lg bg-surface-container hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors" aria-label="ویرایش">
+                    <span class="material-symbols-outlined text-base">edit</span>
+                  </button>
+                  <button type="button" onclick="window.questActions.deleteQuest('${q.id}')" class="w-7 h-7 rounded-lg bg-surface-container hover:bg-error-container/50 flex items-center justify-center text-on-surface-variant hover:text-error transition-colors" aria-label="حذف">
+                    <span class="material-symbols-outlined text-base">delete</span>
+                  </button>
+                </div>
+              </div>
+
+              ${timedControls}
+            </article>
+          `;
+        }).join('');
+      }
+
+      function tickTimers() {
+        let changed = false;
+        quests.forEach(q => {
+          if (q.type === 'timed' && q.timerRunning && q.status !== 'completed') {
+            changed = true;
+            if (q.remainingSeconds > 0) {
+              q.remainingSeconds -= 1;
+              q.elapsedSeconds = (q.elapsedSeconds || 0) + 1;
+            }
+            if (q.remainingSeconds <= 0) {
+              q.timerRunning = false;
+              q.status = 'completed';
+              awardXP(q.xp);
+            }
+          }
+        });
+
+        if (changed) {
+          saveState();
+          renderQuests();
+          updateHeaderAndStats();
+        }
+      }
+
+      // Global actions for inline handlers
+      window.questActions = {
+        toggleComplete(id) {
+          const q = quests.find(item => item.id === id);
+          if (!q) return;
+          if (q.status === 'completed') {
+            // Prevent duplicate XP: do not award again, just allow unchecking if desired without XP
+            q.status = 'pending';
+          } else {
+            q.status = 'completed';
+            if (!q.xpAwarded) {
+              q.xpAwarded = true;
+              awardXP(q.xp);
+            }
+          }
+          saveState();
+          renderQuests();
+          updateHeaderAndStats();
+        },
+        startTimer(id) {
+          quests.forEach(q => {
+            if (q.id === id) {
+              q.timerRunning = true;
+              q.status = 'in_progress';
+            }
+          });
+          saveState();
+          renderQuests();
+        },
+        pauseTimer(id) {
+          const q = quests.find(item => item.id === id);
+          if (q) {
+            q.timerRunning = false;
+            saveState();
+            renderQuests();
+          }
+        },
+        cancelTimer(id) {
+          const q = quests.find(item => item.id === id);
+          if (q) {
+            q.timerRunning = false;
+            q.status = 'pending';
+            q.remainingSeconds = (q.durationMinutes || 30) * 60;
+            q.elapsedSeconds = 0;
+            saveState();
+            renderQuests();
+          }
+        },
+        deleteQuest(id) {
+          quests = quests.filter(q => q.id !== id);
+          saveState();
+          renderQuests();
+          updateHeaderAndStats();
+        },
+        editQuest(id) {
+          const q = quests.find(item => item.id === id);
+          if (!q) return;
+          document.getElementById('modal-title').textContent = 'ویرایش مأموریت';
+          document.getElementById('quest-id').value = q.id;
+          document.getElementById('quest-title').value = q.title;
+          document.getElementById('quest-desc').value = q.description || '';
+          document.getElementById('quest-category').value = q.category;
+          document.getElementById('quest-xp').value = q.xp;
+          document.getElementById('quest-difficulty').value = q.difficulty;
+          document.getElementById('quest-type').value = q.type;
+          document.getElementById('quest-duration').value = q.durationMinutes || 30;
+          document.getElementById('quest-recurrence').value = q.recurrence || 'روزانه';
+          document.getElementById('quest-date').value = q.date || '';
+          document.getElementById('quest-start').value = q.startTime || '';
+          document.getElementById('quest-end').value = q.endTime || '';
+          toggleConditionalFields(q.type);
+          openModal();
+        }
+      };
+
+      // Filter Tabs
+      document.querySelectorAll('.type-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTypeFilter = btn.dataset.type;
+          document.querySelectorAll('.type-tab').forEach(b => {
+            b.className = 'type-tab px-4 py-2 rounded-xl font-label-md text-label-md whitespace-nowrap transition-all duration-200 bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high';
+          });
+          btn.className = 'type-tab px-4 py-2 rounded-xl font-label-md text-label-md whitespace-nowrap transition-all duration-200 bg-primary-container text-on-primary font-bold';
+          renderQuests();
+        });
+      });
+
+      // Difficulty Chips
+      document.querySelectorAll('.diff-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDiffFilter = btn.dataset.diff;
+          document.querySelectorAll('.diff-chip').forEach(b => b.classList.remove('ring-2', 'ring-primary-container'));
+          btn.classList.add('ring-2', 'ring-primary-container');
+          renderQuests();
+        });
+      });
+
+      // Modal Controls
+      const modal = document.getElementById('quest-modal');
+      const questForm = document.getElementById('quest-form');
+      const questTypeSelect = document.getElementById('quest-type');
+
+      function toggleConditionalFields(type) {
+        document.getElementById('timed-options').classList.toggle('hidden', type !== 'timed');
+        document.getElementById('recurring-options').classList.toggle('hidden', type !== 'recurring');
+      }
+
+      questTypeSelect.addEventListener('change', (e) => toggleConditionalFields(e.target.value));
+
+      function openModal() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        questForm.reset();
+        document.getElementById('quest-id').value = '';
+        document.getElementById('modal-title').textContent = 'ساخت مأموریت جدید';
+        toggleConditionalFields('normal');
+      }
+
+      document.getElementById('open-create-modal-btn').addEventListener('click', openModal);
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+
+      questForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('quest-id').value;
+        const type = document.getElementById('quest-type').value;
+        const durationMinutes = parseInt(document.getElementById('quest-duration').value || '30', 10);
+
+        const questData = {
+          id: id || 'q_' + Date.now(),
+          title: document.getElementById('quest-title').value.trim(),
+          description: document.getElementById('quest-desc').value.trim(),
+          category: document.getElementById('quest-category').value,
+          xp: parseInt(document.getElementById('quest-xp').value || '50', 10),
+          difficulty: document.getElementById('quest-difficulty').value,
+          type,
+          durationMinutes: type === 'timed' ? durationMinutes : null,
+          remainingSeconds: type === 'timed' ? durationMinutes * 60 : null,
+          elapsedSeconds: 0,
+          timerRunning: false,
+          recurrence: type === 'recurring' ? document.getElementById('quest-recurrence').value : null,
+          date: document.getElementById('quest-date').value,
+          startTime: document.getElementById('quest-start').value,
+          endTime: document.getElementById('quest-end').value,
+          status: 'pending'
+        };
+
+        if (id) {
+          const idx = quests.findIndex(q => q.id === id);
+          if (idx !== -1) {
+            questData.status = quests[idx].status;
+            questData.xpAwarded = quests[idx].xpAwarded;
+            quests[idx] = questData;
+          }
+        } else {
+          quests.unshift(questData);
+        }
+
+        saveState();
+        renderQuests();
+        updateHeaderAndStats();
+        closeModal();
+      });
+
+      // Initialize
+      updateHeaderAndStats();
+      renderQuests();
+      timerInterval = setInterval(tickTimers, 1000);
+    })();
+  </script>
+</body></html>

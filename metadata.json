@@ -1,0 +1,6 @@
+{
+  "name": "Life Quest",
+  "description": "Gamified RPG productivity app with daily quests, focus timer, reward shop, stats, and dark fantasy themes in Persian RTL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

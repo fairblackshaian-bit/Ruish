@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>اشتراک ویژه | LIFE QUEST</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#ffbab4",
+            "surface": "#151123",
+            "on-error-container": "#ffdad6",
+            "inverse-primary": "#785a00",
+            "on-background": "#e7dff9",
+            "on-secondary-fixed": "#002113",
+            "inverse-surface": "#e7dff9",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#410004",
+            "background": "#151123",
+            "on-primary-fixed": "#251a00",
+            "tertiary-fixed-dim": "#ffb3ad",
+            "primary-container": "#f5c451",
+            "secondary-fixed-dim": "#4edea3",
+            "on-surface": "#e7dff9",
+            "surface-dim": "#151123",
+            "primary": "#ffe4af",
+            "primary-fixed": "#ffdf9d",
+            "on-primary-container": "#6d5100",
+            "surface-tint": "#f0c04d",
+            "on-tertiary-container": "#ac0c1c",
+            "on-secondary-container": "#00311f",
+            "on-primary": "#3f2e00",
+            "on-tertiary-fixed-variant": "#930013",
+            "surface-container-lowest": "#0f0b1d",
+            "inverse-on-surface": "#322e41",
+            "tertiary-fixed": "#ffdad7",
+            "surface-container-high": "#2c273a",
+            "primary-fixed-dim": "#f0c04d",
+            "surface-container": "#211d2f",
+            "surface-container-low": "#1d192b",
+            "surface-variant": "#373246",
+            "error-container": "#93000a",
+            "on-surface-variant": "#d2c5b0",
+            "outline-variant": "#4e4635",
+            "surface-container-highest": "#373246",
+            "on-error": "#690005",
+            "on-primary-fixed-variant": "#5b4300",
+            "secondary-fixed": "#6ffbbe",
+            "secondary-container": "#00a572",
+            "surface-bright": "#3b364a",
+            "on-secondary-fixed-variant": "#005236",
+            "on-tertiary": "#68000a",
+            "secondary": "#4edea3",
+            "outline": "#9b8f7c",
+            "tertiary": "#ffe0dd",
+            "on-secondary": "#003824"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "0.75rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "timer-display": ["Vazirmatn"],
+            "label-lg": ["Vazirmatn"],
+            "body-sm": ["Vazirmatn"],
+            "body-lg": ["Vazirmatn"],
+            "headline-lg": ["Vazirmatn"],
+            "label-md": ["Vazirmatn"],
+            "headline-md": ["Vazirmatn"],
+            "label-sm": ["Vazirmatn"],
+            "headline-sm": ["Vazirmatn"],
+            "body-md": ["Vazirmatn"]
+          },
+          "fontSize": {
+            "timer-display": ["40px", { "lineHeight": "48px", "fontWeight": "800" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["28px", { "lineHeight": "38px", "fontWeight": "800" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+    .arcane-glow-gold {
+      box-shadow: 0 0 24px rgba(245, 196, 81, 0.22);
+    }
+    .arcane-glow-emerald {
+      box-shadow: 0 0 18px rgba(78, 222, 163, 0.25);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Focused Sub-page Header (No BottomNavBar / No FAB per Semantic Shell Mandate) -->
+<header class="sticky top-0 z-40 bg-surface-container-low/90 backdrop-blur-md">
+<div class="max-w-lg mx-auto flex justify-between items-center px-4 py-3">
+<button aria-label="بازگشت" class="flex items-center justify-center w-10 h-10 rounded-xl bg-surface-container text-on-surface hover:bg-surface-container-high active:scale-95 transition-all duration-200" onclick="history.back()">
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md text-primary tracking-tight font-extrabold">LIFE QUEST</span>
+</div>
+<div class="w-10 h-10 flex items-center justify-center rounded-xl bg-surface-container border border-outline-variant/40 text-primary-container">
+<span class="material-symbols-outlined" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+</div>
+</header>
+<main class="max-w-lg mx-auto px-4 pt-3 pb-10 space-y-6">
+<!-- Top Hero Banner with Golden Badge -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container border border-primary-container/30 p-5 arcane-glow-gold">
+<div class="absolute -top-12 -left-12 w-36 h-36 rounded-full bg-primary-container/10 blur-2xl pointer-events-none"></div>
+<div class="absolute -bottom-10 -right-10 w-32 h-32 rounded-full bg-secondary/10 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center text-center space-y-3">
+<!-- Golden Badge -->
+<div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-fixed font-label-md text-label-md shadow-sm">
+<span class="material-symbols-outlined text-base" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>۷ روز آزمایش رایگان امکانات Premium</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary pt-1">
+          قدرت افسانه‌ای خود را آزاد کنید
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">
+          به تالار قهرمانان بپیوندید و با ابزارهای پیشرفته، سرعت رشد و تمرکز روزانه خود را چند برابر کنید.
+        </p>
+<!-- Reassurance Note -->
+<div class="w-full flex items-center justify-center gap-2 bg-surface-container-lowest/80 border border-outline-variant/50 rounded-lg px-3 py-2 mt-1">
+<span class="material-symbols-outlined text-secondary text-lg shrink-0" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+            نسخه رایگان دائمی است و اطلاعات کاربر حذف نمی‌شوند
+          </span>
+</div>
+</div>
+</section>
+<!-- Premium Features Bento Grid -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">امکانات ویژه قهرمانان</h2>
+<span class="font-label-sm text-label-sm text-primary-container bg-primary-container/15 px-2.5 py-1 rounded-full">۴ قابلیت کلیدی</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<!-- Feature 1 -->
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/50 hover:border-primary-container/40 transition-colors flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-label-lg text-label-lg text-on-surface">آمار و نمودارهای پیشرفته</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">تحلیل پیشرفت ماهانه، روند کسب XP و گزارش دقیق عملکرد</p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/50 hover:border-primary-container/40 transition-colors flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/15 text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="palette">palette</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-label-lg text-label-lg text-on-surface">تم‌های اختصاصی Dark Fantasy</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">دسترسی به تم‌های کمیاب از جمله تم سبز زمردی و تالار سلطنتی</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/50 hover:border-primary-container/40 transition-colors flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/15 text-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="shield_person">shield_person</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-label-lg text-label-lg text-on-surface">شخصی‌سازی پیشرفته پروفایل</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">تجهیزات ظاهری، قاب‌های طلایی آواتار و نشان‌های افتخار</p>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="bg-surface-container rounded-xl p-4 border border-outline-variant/50 hover:border-primary-container/40 transition-colors flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary/15 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" data-icon="folder_special">folder_special</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-label-lg text-label-lg text-on-surface">دسته‌بندی و گزارش‌گیری کامل</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">دسته‌بندی‌های پیشرفته مأموریت‌ها و خروجی کامل تاریخچه</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Subscription Plans (Myket In-App Billing Compatible) -->
+<section class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">انتخاب پلن اشتراک</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">پرداخت درون‌برنامه‌ای مایکت</span>
+</div>
+<div class="space-y-3" id="plans-container">
+<!-- Plan 1: Monthly -->
+<button class="plan-card w-full text-right bg-surface-container rounded-xl p-4 border border-outline-variant/60 hover:bg-surface-container-high transition-all duration-200 flex items-center justify-between" data-plan="monthly" onclick="selectPlan('monthly', '۲۹,۰۰۰ تومان', 'اشتراک ماهانه')" type="button">
+<div class="flex items-center gap-3">
+<div class="plan-radio w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0">
+<div class="plan-radio-dot w-2.5 h-2.5 rounded-full bg-primary-container hidden"></div>
+</div>
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">اشتراک ماهانه</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">دسترسی کامل به مدت ۱ ماه</div>
+</div>
+</div>
+<div class="text-left">
+<div class="font-headline-sm text-headline-sm text-primary">۲۹,۰۰۰ <span class="font-body-sm text-body-sm text-on-surface-variant">تومان</span></div>
+</div>
+</button>
+<!-- Plan 2: 3-Month -->
+<button class="plan-card w-full text-right bg-surface-container rounded-xl p-4 border border-outline-variant/60 hover:bg-surface-container-high transition-all duration-200 flex items-center justify-between" data-plan="quarterly" onclick="selectPlan('quarterly', '۷۵,۰۰۰ تومان', 'اشتراک سه‌ماهه')" type="button">
+<div class="flex items-center gap-3">
+<div class="plan-radio w-5 h-5 rounded-full border-2 border-outline flex items-center justify-center shrink-0">
+<div class="plan-radio-dot w-2.5 h-2.5 rounded-full bg-primary-container hidden"></div>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-on-surface">اشتراک سه‌ماهه</span>
+<span class="font-label-sm text-label-sm bg-secondary/15 text-secondary px-2 py-0.5 rounded-full">با تخفیف ویژه</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">ماهانه ۲۵,۰۰۰ تومان</div>
+</div>
+</div>
+<div class="text-left">
+<div class="font-headline-sm text-headline-sm text-primary">۷۵,۰۰۰ <span class="font-body-sm text-body-sm text-on-surface-variant">تومان</span></div>
+</div>
+</button>
+<!-- Plan 3: Annual (Best Value - Default Selected) -->
+<button class="plan-card relative w-full text-right bg-surface-container-high rounded-xl p-4 border-2 border-primary-container arcane-glow-gold transition-all duration-200 flex items-center justify-between" data-plan="annual" onclick="selectPlan('annual', '۲۴۹,۰۰۰ تومان', 'اشتراک سالانه')" type="button">
+<div class="flex items-center gap-3">
+<div class="plan-radio w-5 h-5 rounded-full border-2 border-primary-container flex items-center justify-center shrink-0">
+<div class="plan-radio-dot w-2.5 h-2.5 rounded-full bg-primary-container"></div>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-primary">اشتراک سالانه</span>
+<span class="font-label-sm text-label-sm bg-primary-container text-on-primary-fixed px-2 py-0.5 rounded-full">به‌صرفه‌ترین</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">بیش از ۲۸٪ صرفه‌جویی نسبت به ماهانه</div>
+</div>
+</div>
+<div class="text-left">
+<div class="font-headline-sm text-headline-sm text-primary-container">۲۴۹,۰۰۰ <span class="font-body-sm text-body-sm text-on-surface-variant">تومان</span></div>
+</div>
+</button>
+</div>
+</section>
+<!-- Action Buttons -->
+<section class="space-y-3 pt-2">
+<!-- Primary CTA: Activate 7-Day Free Trial -->
+<button class="w-full py-3.5 px-4 rounded-xl bg-primary-container text-on-primary-fixed font-label-lg text-label-lg flex items-center justify-center gap-2 arcane-glow-gold hover:brightness-105 active:scale-95 transition-all duration-200" onclick="handleAction('trial')" type="button">
+<span class="material-symbols-outlined" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span>فعال‌سازی ۷ روز رایگان</span>
+</button>
+<!-- Secondary CTA: Purchase via Myket Secure Gateway -->
+<button class="w-full py-3.5 px-4 rounded-xl bg-surface-container-high border border-primary-container/50 text-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-surface-bright active:scale-95 transition-all duration-200" onclick="handleAction('myket')" type="button">
+<span class="material-symbols-outlined text-secondary" data-icon="lock">lock</span>
+<span id="myket-btn-text">خرید اشتراک سالانه از طریق درگاه امن مایکت</span>
+</button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant pt-1">
+        تراکنش شما به‌صورت مستقیم و امن از طریق سرویس پرداخت درون‌برنامه‌ای مایکت انجام می‌شود.
+      </p>
+</section>
+</main>
+<!-- Feedback Toast -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-surface-container-highest border border-primary-container/60 text-on-surface px-4 py-3 rounded-xl shadow-lg arcane-glow-gold max-w-sm w-[90%]" id="toast">
+<span class="material-symbols-outlined text-secondary shrink-0" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md" id="toast-message"></span>
+</div>
+<script>
+    let currentPlanName = 'اشتراک سالانه';
+    let currentPlanPrice = '۲۴۹,۰۰۰ تومان';
+
+    function selectPlan(planId, price, name) {
+      currentPlanName = name;
+      currentPlanPrice = price;
+
+      const cards = document.querySelectorAll('.plan-card');
+      cards.forEach(card => {
+        const isSelected = card.getAttribute('data-plan') === planId;
+        const radio = card.querySelector('.plan-radio');
+        const dot = card.querySelector('.plan-radio-dot');
+
+        if (isSelected) {
+          card.classList.remove('bg-surface-container', 'border', 'border-outline-variant/60');
+          card.classList.add('bg-surface-container-high', 'border-2', 'border-primary-container', 'arcane-glow-gold');
+          radio.classList.remove('border-outline');
+          radio.classList.add('border-primary-container');
+          dot.classList.remove('hidden');
+        } else {
+          card.classList.remove('bg-surface-container-high', 'border-2', 'border-primary-container', 'arcane-glow-gold');
+          card.classList.add('bg-surface-container', 'border', 'border-outline-variant/60');
+          radio.classList.remove('border-primary-container');
+          radio.classList.add('border-outline');
+          dot.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('myket-btn-text').textContent = `خرید ${name} از طریق درگاه امن مایکت`;
+    }
+
+    function handleAction(type) {
+      const toast = document.getElementById('toast');
+      const msg = document.getElementById('toast-message');
+
+      if (type === 'trial') {
+        msg.textContent = 'دوره ۷ روزه آزمایش رایگان با موفقیت فعال شد!';
+      } else {
+        msg.textContent = `در حال انتقال به درگاه امن مایکت برای ${currentPlanName} (${currentPlanPrice})...`;
+      }
+
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+  </script>
+</body></html>

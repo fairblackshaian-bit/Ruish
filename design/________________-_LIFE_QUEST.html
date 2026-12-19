@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>تنظیمات، تم‌ها و پشتیبان‌گیری | LIFE QUEST</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#ffbab4",
+            "surface": "#151123",
+            "on-error-container": "#ffdad6",
+            "inverse-primary": "#785a00",
+            "on-background": "#e7dff9",
+            "on-secondary-fixed": "#002113",
+            "inverse-surface": "#e7dff9",
+            "error": "#ffb4ab",
+            "on-tertiary-fixed": "#410004",
+            "background": "#151123",
+            "on-primary-fixed": "#251a00",
+            "tertiary-fixed-dim": "#ffb3ad",
+            "primary-container": "#f5c451",
+            "secondary-fixed-dim": "#4edea3",
+            "on-surface": "#e7dff9",
+            "surface-dim": "#151123",
+            "primary": "#ffe4af",
+            "primary-fixed": "#ffdf9d",
+            "on-primary-container": "#6d5100",
+            "surface-tint": "#f0c04d",
+            "on-tertiary-container": "#ac0c1c",
+            "on-secondary-container": "#00311f",
+            "on-primary": "#3f2e00",
+            "on-tertiary-fixed-variant": "#930013",
+            "surface-container-lowest": "#0f0b1d",
+            "inverse-on-surface": "#322e41",
+            "tertiary-fixed": "#ffdad7",
+            "surface-container-high": "#2c273a",
+            "primary-fixed-dim": "#f0c04d",
+            "surface-container": "#211d2f",
+            "surface-container-low": "#1d192b",
+            "surface-variant": "#373246",
+            "error-container": "#93000a",
+            "on-surface-variant": "#d2c5b0",
+            "outline-variant": "#4e4635",
+            "surface-container-highest": "#373246",
+            "on-error": "#690005",
+            "on-primary-fixed-variant": "#5b4300",
+            "secondary-fixed": "#6ffbbe",
+            "secondary-container": "#00a572",
+            "surface-bright": "#3b364a",
+            "on-secondary-fixed-variant": "#005236",
+            "on-tertiary": "#68000a",
+            "secondary": "#4edea3",
+            "outline": "#9b8f7c",
+            "tertiary": "#ffe0dd",
+            "on-secondary": "#003824"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "0.75rem",
+            "space-lg": "1.5rem",
+            "space-xs": "0.25rem",
+            "margin": "1rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "timer-display": ["Vazirmatn"],
+            "label-lg": ["Vazirmatn"],
+            "body-sm": ["Vazirmatn"],
+            "body-lg": ["Vazirmatn"],
+            "headline-lg": ["Vazirmatn"],
+            "label-md": ["Vazirmatn"],
+            "headline-md": ["Vazirmatn"],
+            "label-sm": ["Vazirmatn"],
+            "headline-sm": ["Vazirmatn"],
+            "body-md": ["Vazirmatn"]
+          },
+          "fontSize": {
+            "timer-display": ["40px", { "lineHeight": "48px", "fontWeight": "800" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-lg": ["28px", { "lineHeight": "38px", "fontWeight": "800" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+    .arcane-glow-gold {
+      box-shadow: 0 0 18px rgba(245, 196, 81, 0.18);
+    }
+    .arcane-glow-emerald {
+      box-shadow: 0 0 16px rgba(78, 222, 163, 0.25);
+    }
+    .gold-rim {
+      border: 1px solid rgba(245, 196, 81, 0.22);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface-container-low dark:bg-surface-container-low flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-3">
+<button aria-label="بازگشت" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface hover:bg-surface-bright active:scale-95 transition-all duration-200" onclick="history.back()">
+<span class="material-symbols-outlined text-on-surface" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-full bg-surface-container-high gold-rim overflow-hidden flex items-center justify-center">
+<img alt="آواتار قهرمان" class="w-full h-full object-cover" data-alt="Dark fantasy RPG hero avatar portrait with glowing emerald eyes, wearing an ornate obsidian hood with subtle gold filigree trim, illuminated by soft arcane moonlight against a deep midnight purple background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEqUM6KAL_Ojzje1mtlpCNmD-Q78e9AM1q8T3JuA4q28GBpjGciUoeXE29Qtipq5xQVHir7THxgN7Ty2vMMJ63dbO5X_aVRQOHDeFiFGhddq7x2o0DtsxKqxPkS3HwPzvTCsmHHcBWOtEMekMt3Ydq3hrH_S-X7TYN5sL3SKt06x9wkIwzwFgXol1gZik7RjmmTA4u8kX0KmiPNeZz1bcARqsnv2tYlgybcaMJqKw3"/>
+</div>
+<span class="text-headline-md font-headline-md text-primary dark:text-primary font-extrabold tracking-tight">LIFE QUEST</span>
+</div>
+</div>
+<button aria-label="دستاوردها" class="w-9 h-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary hover:bg-surface-bright active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="max-w-2xl mx-auto px-4 pt-5 pb-12 space-y-6">
+<!-- Page Title Header -->
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">تنظیمات قلمرو</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">شخصی‌سازی تم‌های جادویی، یادآورها و پشتیبان‌گیری</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm gold-rim">
+        نسخه ۲.۴.۰
+      </span>
+</div>
+<!-- Section 1: Theme Switcher with Live Preview -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="palette">palette</span>
+          انتخاب تم رنگی
+        </h2>
+<span class="font-label-sm text-label-sm text-secondary">پیش‌نمایش زنده</span>
+</div>
+<!-- Live Preview Card -->
+<div class="rounded-xl p-4 bg-surface-container gold-rim arcane-glow-gold transition-all duration-300" id="theme-preview-card">
+<div class="flex items-center justify-between mb-3">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary" id="preview-badge">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">مأموریت روزانه: مطالعه عمیق</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">+۷۵ امتیاز تجربه (XP)</p>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm" id="preview-chip">
+            فعال
+          </span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full w-3/4 rounded-full bg-secondary arcane-glow-emerald transition-all duration-300" id="preview-bar"></div>
+</div>
+</div>
+<!-- 4 Theme Options Grid -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Theme 1: Royal Purple & Gold (Default) -->
+<button class="theme-option text-right rounded-xl p-3.5 bg-surface-container-low border border-outline-variant/40 hover:bg-surface-container transition-all duration-200 active:scale-95" onclick="selectTheme('purple', this)">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded-full bg-surface-container-highest border border-outline"></span>
+<span class="w-4 h-4 rounded-full bg-primary-container"></span>
+</div>
+<span class="theme-check hidden text-secondary material-symbols-outlined text-base" data-icon="check_circle">check_circle</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface">بنفش سلطنتی</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">طلایی و بنفش (پیش‌فرض)</p>
+</button>
+<!-- Theme 2: Emerald & Gold (Active) -->
+<button class="theme-option active-theme text-right rounded-xl p-3.5 bg-surface-container border-2 border-secondary arcane-glow-emerald transition-all duration-200 active:scale-95" onclick="selectTheme('emerald', this)">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded-full bg-secondary"></span>
+<span class="w-4 h-4 rounded-full bg-primary-container"></span>
+</div>
+<span class="theme-check text-secondary material-symbols-outlined text-base" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface">سبز زمردی</p>
+<p class="font-body-sm text-body-sm text-secondary">Emerald &amp; Gold</p>
+</button>
+<!-- Theme 3: Crimson & Gold -->
+<button class="theme-option text-right rounded-xl p-3.5 bg-surface-container-low border border-outline-variant/40 hover:bg-surface-container transition-all duration-200 active:scale-95" onclick="selectTheme('crimson', this)">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded-full bg-error"></span>
+<span class="w-4 h-4 rounded-full bg-primary-container"></span>
+</div>
+<span class="theme-check hidden text-secondary material-symbols-outlined text-base" data-icon="check_circle">check_circle</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface">قرمز یاقوتی</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Crimson &amp; Gold</p>
+</button>
+<!-- Theme 4: Midnight & Gold -->
+<button class="theme-option text-right rounded-xl p-3.5 bg-surface-container-low border border-outline-variant/40 hover:bg-surface-container transition-all duration-200 active:scale-95" onclick="selectTheme('midnight', this)">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded-full bg-surface-container-lowest border border-outline"></span>
+<span class="w-4 h-4 rounded-full bg-primary-container"></span>
+</div>
+<span class="theme-check hidden text-secondary material-symbols-outlined text-base" data-icon="check_circle">check_circle</span>
+</div>
+<p class="font-label-lg text-label-lg text-on-surface">آبی نیمه‌شب</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Midnight &amp; Gold</p>
+</button>
+</div>
+</section>
+<!-- Section 2: Smart Reminders -->
+<section class="space-y-3">
+<h2 class="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="notifications_active">notifications_active</span>
+        یادآور هوشمند
+      </h2>
+<div class="rounded-xl bg-surface-container gold-rim divide-y divide-outline-variant/30 overflow-hidden">
+<!-- Toggle 1: Real Mobile Notifications -->
+<div class="p-4 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">اعلان‌های واقعی موبایل</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">دریافت هشدارهای سیستمی برای رویدادها</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-secondary transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-on-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:-translate-x-5"></div>
+</label>
+</div>
+<!-- Toggle 2: Due & Recurring Quests -->
+<div class="p-4 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">یادآور مأموریت‌های نزدیک به موعد</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">اطلاع‌رسانی خودکار برای مأموریت‌های تکرارشونده</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-secondary transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-on-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:-translate-x-5"></div>
+</label>
+</div>
+<!-- Quiet Hours -->
+<div class="p-4 space-y-3">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">ساعات سکوت</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">توقف اعلان‌ها در زمان استراحت شبانه</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="bedtime">bedtime</span>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest rounded-lg p-2.5 border border-outline-variant/40 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">از ساعت</span>
+<input class="bg-transparent border-none p-0 text-primary font-label-lg text-label-lg focus:ring-0" type="time" value="23:00"/>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-2.5 border border-outline-variant/40 flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">تا ساعت</span>
+<input class="bg-transparent border-none p-0 text-primary font-label-lg text-label-lg focus:ring-0" type="time" value="07:00"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Personalization & UX -->
+<section class="space-y-3">
+<h2 class="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="tune">tune</span>
+        شخصی‌سازی و تجربه کاربری
+      </h2>
+<div class="rounded-xl bg-surface-container gold-rim divide-y divide-outline-variant/30 overflow-hidden">
+<!-- Numeral Format -->
+<div class="p-4 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">نمایش اعداد</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">انتخاب فرمت ارقام در تایمر و آمار</p>
+</div>
+<div class="flex bg-surface-container-lowest p-1 rounded-lg border border-outline-variant/40">
+<button class="numeral-btn px-3 py-1 rounded-md bg-primary-container text-on-primary-container font-label-md text-label-md transition-all" onclick="setNumerals('fa', this)">فارسی</button>
+<button class="numeral-btn px-3 py-1 rounded-md text-on-surface-variant font-label-md text-label-md transition-all" onclick="setNumerals('en', this)">انگلیسی</button>
+</div>
+</div>
+<!-- Sound Effects -->
+<div class="p-4 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">افکت صوتی Level Up و Achievement</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">پخش صدای پیروزی هنگام ارتقای سطح</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-secondary transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-on-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:-translate-x-5"></div>
+</label>
+</div>
+<!-- Reduced Motion -->
+<div class="p-4 flex items-center justify-between gap-3">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">کاهش انیمیشن‌ها</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">بهینه‌سازی مصرف باتری و حرکت‌های کمتر</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest rounded-full peer peer-checked:bg-secondary transition-colors after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-on-surface after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:-translate-x-5"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Section 4: Backup & Offline Mode -->
+<section class="space-y-3">
+<h2 class="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="cloud_sync">cloud_sync</span>
+        پشتیبان‌گیری و حالت آفلاین
+      </h2>
+<div class="rounded-xl bg-surface-container gold-rim p-4 space-y-4">
+<!-- Offline Persistence Status -->
+<div class="flex items-center justify-between bg-surface-container-low rounded-lg p-3 border border-secondary/30">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="offline_pin">offline_pin</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">ذخیره آفلاین پایدار روی دستگاه</p>
+<p class="font-body-sm text-body-sm text-secondary">فعال • آخرین همگام‌سازی: امروز ۱۴:۲۰</p>
+</div>
+</div>
+</div>
+<!-- Cloud Backup Button -->
+<button class="w-full py-3 px-4 rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-2 arcane-glow-gold hover:brightness-105 active:scale-95 transition-all duration-200" onclick="showToast('پشتیبان‌گیری ابری با موفقیت انجام شد')">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+          پشتیبان‌گیری ابری و همگام‌سازی
+        </button>
+<!-- Export & Restore Grid -->
+<div class="grid grid-cols-2 gap-3">
+<button class="py-2.5 px-3 rounded-lg bg-surface-container-high text-on-surface border border-outline-variant/50 font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-bright active:scale-95 transition-all duration-200" onclick="showToast('فایل خروجی JSON آماده دانلود است')">
+<span class="material-symbols-outlined text-primary" data-icon="download">download</span>
+            خروجی گرفتن (Export)
+          </button>
+<button class="py-2.5 px-3 rounded-lg bg-surface-container-high text-on-surface border border-outline-variant/50 font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-bright active:scale-95 transition-all duration-200" onclick="showToast('لطفاً فایل پشتیبان را انتخاب کنید')">
+<span class="material-symbols-outlined text-secondary" data-icon="restore">restore</span>
+            بازیابی اطلاعات (Restore)
+          </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-surface-container-highest text-on-surface px-4 py-2.5 rounded-full gold-rim shadow-lg font-label-md text-label-md flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50" id="toast">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="check_circle">check_circle</span>
+<span id="toast-message">عملیات انجام شد</span>
+</div>
+<script>
+    function selectTheme(themeKey, el) {
+      document.querySelectorAll('.theme-option').forEach(btn => {
+        btn.classList.remove('active-theme', 'border-2', 'border-secondary', 'arcane-glow-emerald', 'bg-surface-container');
+        btn.classList.add('bg-surface-container-low', 'border', 'border-outline-variant/40');
+        btn.querySelector('.theme-check').classList.add('hidden');
+      });
+
+      el.classList.add('active-theme', 'border-2', 'border-secondary', 'arcane-glow-emerald', 'bg-surface-container');
+      el.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant/40');
+      el.querySelector('.theme-check').classList.remove('hidden');
+
+      const previewBar = document.getElementById('preview-bar');
+      const previewChip = document.getElementById('preview-chip');
+      const previewBadge = document.getElementById('preview-badge');
+
+      if (themeKey === 'emerald') {
+        previewBar.className = 'h-full w-3/4 rounded-full bg-secondary arcane-glow-emerald transition-all duration-300';
+        previewChip.className = 'px-2.5 py-1 rounded-full bg-secondary/15 text-secondary font-label-sm text-label-sm';
+        previewBadge.className = 'w-8 h-8 rounded-lg bg-secondary/20 flex items-center justify-center text-secondary';
+      } else if (themeKey === 'crimson') {
+        previewBar.className = 'h-full w-3/4 rounded-full bg-error transition-all duration-300';
+        previewChip.className = 'px-2.5 py-1 rounded-full bg-error/15 text-error font-label-sm text-label-sm';
+        previewBadge.className = 'w-8 h-8 rounded-lg bg-error/20 flex items-center justify-center text-error';
+      } else {
+        previewBar.className = 'h-full w-3/4 rounded-full bg-primary-container arcane-glow-gold transition-all duration-300';
+        previewChip.className = 'px-2.5 py-1 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm';
+        previewBadge.className = 'w-8 h-8 rounded-lg bg-primary-container/20 flex items-center justify-center text-primary';
+      }
+      showToast('تم رنگی با موفقیت تغییر کرد');
+    }
+
+    function setNumerals(lang, el) {
+      document.querySelectorAll('.numeral-btn').forEach(btn => {
+        btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+        btn.classList.add('text-on-surface-variant');
+      });
+      el.classList.add('bg-primary-container', 'text-on-primary-container');
+      el.classList.remove('text-on-surface-variant');
+      showToast(lang === 'fa' ? 'نمایش اعداد به فارسی تغییر یافت' : 'نمایش اعداد به انگلیسی تغییر یافت');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2400);
+    }
+  </script>
+</body></html>

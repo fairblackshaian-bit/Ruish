@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>LIFE QUEST - تایمر تمرکز</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#ffe0dd",
+            "surface-container-low": "#1d192b",
+            "on-primary": "#3f2e00",
+            "on-surface": "#e7dff9",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-container": "#ac0c1c",
+            "on-background": "#e7dff9",
+            "secondary": "#4edea3",
+            "tertiary-container": "#ffbab4",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary": "#68000a",
+            "on-primary-fixed": "#251a00",
+            "on-tertiary-fixed-variant": "#930013",
+            "on-tertiary-fixed": "#410004",
+            "tertiary-fixed": "#ffdad7",
+            "on-surface-variant": "#d2c5b0",
+            "on-secondary-fixed": "#002113",
+            "primary": "#ffe4af",
+            "surface-container": "#211d2f",
+            "surface-tint": "#f0c04d",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb3ad",
+            "surface-container-highest": "#373246",
+            "surface-container-high": "#2c273a",
+            "error": "#ffb4ab",
+            "on-secondary": "#003824",
+            "on-primary-container": "#6d5100",
+            "secondary-container": "#00a572",
+            "surface-bright": "#3b364a",
+            "outline-variant": "#4e4635",
+            "on-primary-fixed-variant": "#5b4300",
+            "background": "#151123",
+            "surface-variant": "#373246",
+            "primary-container": "#f5c451",
+            "on-secondary-container": "#00311f",
+            "primary-fixed": "#ffdf9d",
+            "inverse-on-surface": "#322e41",
+            "inverse-primary": "#785a00",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#4edea3",
+            "surface": "#151123",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container-lowest": "#0f0b1d",
+            "primary-fixed-dim": "#f0c04d",
+            "outline": "#9b8f7c",
+            "inverse-surface": "#e7dff9",
+            "surface-dim": "#151123"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "timer-display": ["Vazirmatn"],
+            "body-lg": ["Vazirmatn"],
+            "headline-sm": ["Vazirmatn"],
+            "body-sm": ["Vazirmatn"],
+            "body-md": ["Vazirmatn"],
+            "label-md": ["Vazirmatn"],
+            "headline-lg": ["Vazirmatn"],
+            "label-lg": ["Vazirmatn"],
+            "headline-md": ["Vazirmatn"],
+            "label-sm": ["Vazirmatn"]
+          },
+          "fontSize": {
+            "timer-display": ["40px", { "lineHeight": "48px", "fontWeight": "800" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "38px", "fontWeight": "800" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .arcane-glow-gold {
+      box-shadow: 0 0 24px rgba(245, 196, 81, 0.25);
+    }
+    .arcane-glow-emerald {
+      box-shadow: 0 0 20px rgba(78, 222, 163, 0.25);
+    }
+    .arcane-ring-glow {
+      filter: drop-shadow(0 0 12px rgba(245, 196, 81, 0.45));
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-24 selection:bg-primary-container selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 w-full bg-surface-container-low dark:bg-surface-container-low flex justify-between items-center px-4 py-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container-high flex-shrink-0">
+<img alt="آواتار قهرمان" class="w-full h-full object-cover" data-alt="A dark fantasy RPG hero portrait featuring a focused young warrior wearing an obsidian cloak with subtle glowing arcane gold runes. Moody dramatic lighting against a deep midnight purple background, crisp digital illustration style matching a dark-mode mobile interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHEoa4AhDscfp0z8WCevRq1RQzbFBXrHLZY1CJJooEH4e4de_vu21HsImmJ52brpGkzfHE9cMebjhB8mDi0xjcSIqpmU1qiJiEDADEr2i38mZtMD2NTeCPu618mSwNrnz2am1T7LRsmQOMcCN7_7VTgmh6ECkW4AEvJ5dNhd_0PoO8BNOfRpxtX2Ut_mZO97wvHfI-_UunriowUNxpg7QorqlyZWA-QsUzbgAP1nyW"/>
+</div>
+<span class="font-headline-md text-headline-md text-primary dark:text-primary tracking-tight font-extrabold">LIFE QUEST</span>
+</div>
+<button aria-label="دستاوردها" class="w-10 h-10 rounded-xl flex items-center justify-center text-primary dark:text-primary hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-margin pt-space-md flex flex-col gap-space-lg">
+<!-- Page Header & Independence Badge -->
+<section class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">تایمر تمرکز جادویی</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">زمان‌بندی آزاد و مستقل از مأموریت‌ها</p>
+</div>
+<span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="auto_awesome">auto_awesome</span>
+        حالت مستقل
+      </span>
+</section>
+<!-- Arcane Circle Timer Card -->
+<section class="bg-surface-container rounded-xl border border-outline-variant/60 p-space-lg flex flex-col items-center relative overflow-hidden">
+<!-- Subtle background radial aura -->
+<div class="absolute inset-0 bg-gradient-to-b from-primary-container/5 via-transparent to-secondary/5 pointer-events-none"></div>
+<!-- Active Timer Name -->
+<div class="z-10 flex items-center gap-2 mb-space-md">
+<span class="px-3.5 py-1 rounded-full bg-surface-container-high border border-outline-variant font-label-md text-label-md text-primary" id="active-timer-badge">
+          تمرکز
+        </span>
+</div>
+<!-- 220px SVG Arcane Circle -->
+<div class="relative w-[228px] h-[228px] flex items-center justify-center z-10">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 220 220">
+<!-- Outer decorative dashed ring -->
+<circle class="text-outline-variant/40" cx="110" cy="110" fill="none" r="104" stroke="currentColor" stroke-dasharray="4 6" stroke-width="1"></circle>
+<!-- Track -->
+<circle class="text-surface-container-high" cx="110" cy="110" fill="none" r="92" stroke="currentColor" stroke-width="10"></circle>
+<!-- Progress Arc -->
+<circle class="text-primary-container arcane-ring-glow transition-all duration-300" cx="110" cy="110" fill="none" id="timer-progress-ring" r="92" stroke="currentColor" stroke-dasharray="578.05" stroke-dashoffset="0" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<!-- Center Time Display -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<div class="font-timer-display text-timer-display text-on-surface tabular-nums tracking-wider" dir="ltr" id="timer-display">
+            00:25:00
+          </div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1" id="timer-status-text">
+            آماده برای شروع
+          </span>
+</div>
+</div>
+<!-- Controls -->
+<div class="z-10 w-full flex items-center justify-center gap-3 mt-space-lg">
+<!-- Start / Pause / Resume Button -->
+<button class="flex-1 py-3 px-4 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 arcane-glow-gold active:scale-95 transition-all duration-200" id="btn-toggle-timer" type="button">
+<span class="material-symbols-outlined" data-icon="play_arrow" id="btn-toggle-icon">play_arrow</span>
+<span id="btn-toggle-label">شروع</span>
+</button>
+<!-- Cancel Button -->
+<button class="py-3 px-4 rounded-xl bg-surface-container-high border border-outline-variant text-on-surface-variant font-label-lg text-label-lg flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed hover:text-error hover:border-error/40 active:scale-95 transition-all duration-200" disabled="" id="btn-cancel-timer" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+<span>لغو</span>
+</button>
+</div>
+</section>
+<!-- Presets & Saved Timers Section -->
+<section class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">تایمرهای آماده و ذخیره‌شده</h2>
+<button class="px-3 py-1.5 rounded-xl bg-surface-container-high border border-primary-container/50 text-primary font-label-md text-label-md flex items-center gap-1.5 hover:bg-surface-container-highest active:scale-95 transition-all duration-200" id="btn-open-create" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>ساخت تایمر جدید</span>
+</button>
+</div>
+<!-- 2-Column Bento Grid for Timers -->
+<div class="grid grid-cols-2 gap-gutter mt-1" id="timers-grid">
+<!-- Populated dynamically by JS -->
+</div>
+</section>
+</main>
+<!-- Create New Timer Modal -->
+<div class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-4" id="create-modal">
+<div class="w-full max-w-md bg-surface-container rounded-xl border border-outline-variant p-space-lg flex flex-col gap-space-md shadow-2xl">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="hourglass_top">hourglass_top</span>
+          ساخت تایمر جدید
+        </h3>
+<button class="text-on-surface-variant hover:text-on-surface p-1 rounded-lg" id="btn-close-create" type="button">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-space-md" id="create-timer-form">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="custom-name">نام تایمر</label>
+<input class="w-full rounded-xl bg-surface-container-lowest border border-surface-container-high text-on-surface font-body-md text-body-md px-3.5 py-2.5 focus:border-primary-container focus:ring-0 outline-none" id="custom-name" maxlength="24" placeholder="مثلاً: مدیتیشن شبانه" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="custom-hours">ساعت</label>
+<input class="w-full rounded-xl bg-surface-container-lowest border border-surface-container-high text-on-surface font-body-md text-body-md px-3.5 py-2.5 text-center tabular-nums focus:border-primary-container focus:ring-0 outline-none" id="custom-hours" max="23" min="0" type="number" value="0"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1.5" for="custom-minutes">دقیقه</label>
+<input class="w-full rounded-xl bg-surface-container-lowest border border-surface-container-high text-on-surface font-body-md text-body-md px-3.5 py-2.5 text-center tabular-nums focus:border-primary-container focus:ring-0 outline-none" id="custom-minutes" max="59" min="0" type="number" value="20"/>
+</div>
+</div>
+<p class="hidden font-body-sm text-body-sm text-error" id="create-error">لطفاً حداقل ۱ دقیقه زمان وارد کنید.</p>
+<button class="w-full py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg arcane-glow-gold active:scale-95 transition-all duration-200" type="submit">
+          ذخیره در لیست
+        </button>
+</form>
+</div>
+</div>
+<!-- Completion Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/85 backdrop-blur-sm p-4" id="completion-modal">
+<div class="w-full max-w-sm bg-surface-container rounded-xl border border-primary-container/60 p-space-lg flex flex-col items-center text-center gap-space-md arcane-glow-gold">
+<div class="w-16 h-16 rounded-full bg-secondary-container/20 border border-secondary flex items-center justify-center text-secondary arcane-glow-emerald">
+<span class="material-symbols-outlined text-[36px]" data-icon="verified">verified</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary">زمان تمرکز به پایان رسید!</h3>
+<p class="font-label-lg text-label-lg text-secondary mt-1" id="completed-timer-name">تایمر: تمرکز</p>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        آفرین قهرمان! این جلسه تمرکز با موفقیت کامل شد.
+        <span class="block text-primary/90 font-label-md text-label-md mt-1.5">
+          (این تایمر کاملاً مستقل از مأموریت‌هاست و تأثیری بر XP مأموریت‌ها ندارد)
+        </span>
+</p>
+<button class="w-full py-3 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg active:scale-95 transition-all duration-200" id="btn-close-completion" type="button">
+        بسیار عالی
+      </button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-low dark:bg-surface-container-low">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">داشبورد</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-sm text-label-sm mt-0.5">مأموریت‌ها</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container-high text-primary dark:text-primary rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="timer" data-weight="fill" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-label-sm text-label-sm mt-0.5">تایمر</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-label-sm text-label-sm mt-0.5">فروشگاه</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-0.5">آمار</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const STORAGE_KEY_STATE = 'lifequest_focus_timer_state_v1';
+      const STORAGE_KEY_CUSTOM = 'lifequest_focus_custom_timers_v1';
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 92; // 578.05
+
+      const DEFAULT_PRESETS = [
+        { id: 'preset-10m', name: '۱۰ دقیقه', seconds: 10 * 60, icon: 'bolt' },
+        { id: 'preset-30m', name: '۳۰ دقیقه', seconds: 30 * 60, icon: 'hourglass_bottom' },
+        { id: 'preset-1h', name: '۱ ساعت', seconds: 60 * 60, icon: 'schedule' },
+        { id: 'preset-2h', name: '۲ ساعت', seconds: 120 * 60, icon: 'timelapse' },
+        { id: 'preset-sleep', name: 'خواب ۷ ساعت و ۳۰ دقیقه', seconds: (7 * 60 + 30) * 60, icon: 'bedtime' },
+        { id: 'preset-study', name: 'مطالعه', seconds: 45 * 60, icon: 'menu_book' },
+        { id: 'preset-workout', name: 'ورزش', seconds: 40 * 60, icon: 'fitness_center' },
+        { id: 'preset-focus', name: 'تمرکز', seconds: 25 * 60, icon: 'psychology' },
+        { id: 'preset-rest', name: 'استراحت', seconds: 15 * 60, icon: 'local_cafe' }
+      ];
+
+      // Elements
+      const elDisplay = document.getElementById('timer-display');
+      const elStatus = document.getElementById('timer-status-text');
+      const elBadge = document.getElementById('active-timer-badge');
+      const elRing = document.getElementById('timer-progress-ring');
+      const btnToggle = document.getElementById('btn-toggle-timer');
+      const btnToggleIcon = document.getElementById('btn-toggle-icon');
+      const btnToggleLabel = document.getElementById('btn-toggle-label');
+      const btnCancel = document.getElementById('btn-cancel-timer');
+      const elGrid = document.getElementById('timers-grid');
+
+      // Modals
+      const createModal = document.getElementById('create-modal');
+      const btnOpenCreate = document.getElementById('btn-open-create');
+      const btnCloseCreate = document.getElementById('btn-close-create');
+      const createForm = document.getElementById('create-timer-form');
+      const createError = document.getElementById('create-error');
+
+      const completionModal = document.getElementById('completion-modal');
+      const completedTimerName = document.getElementById('completed-timer-name');
+      const btnCloseCompletion = document.getElementById('btn-close-completion');
+
+      let customTimers = loadCustomTimers();
+      let state = loadState();
+      let tickInterval = null;
+
+      function loadCustomTimers() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_CUSTOM);
+          return raw ? JSON.parse(raw) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveCustomTimers() {
+        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customTimers));
+      }
+
+      function loadState() {
+        const fallback = {
+          activeId: 'preset-focus',
+          name: 'تمرکز',
+          totalSeconds: 25 * 60,
+          remainingSeconds: 25 * 60,
+          isRunning: false,
+          isPaused: false,
+          endTime: null
+        };
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_STATE);
+          if (!raw) return fallback;
+          const parsed = JSON.parse(raw);
+          return { ...fallback, ...parsed };
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+      }
+
+      function formatTime(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const hrs = Math.floor(s / 3600);
+        const mins = Math.floor((s % 3600) / 60);
+        const secs = s % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      }
+
+      function formatDurationLabel(totalSec) {
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        if (hrs > 0 && mins > 0) return `${hrs} ساعت و ${mins} دقیقه`;
+        if (hrs > 0) return `${hrs} ساعت`;
+        return `${mins} دقیقه`;
+      }
+
+      function updateUI() {
+        let currentRemaining = state.remainingSeconds;
+        if (state.isRunning && state.endTime) {
+          currentRemaining = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
+        }
+
+        elDisplay.textContent = formatTime(currentRemaining);
+        elBadge.textContent = state.name;
+
+        const progress = state.totalSeconds > 0 ? currentRemaining / state.totalSeconds : 0;
+        const offset = RING_CIRCUMFERENCE * (1 - progress);
+        elRing.style.strokeDasharray = RING_CIRCUMFERENCE;
+        elRing.style.strokeDashoffset = offset;
+
+        if (state.isRunning) {
+          btnToggleIcon.textContent = 'pause';
+          btnToggleLabel.textContent = 'توقف موقت';
+          elStatus.textContent = 'در حال تمرکز...';
+          btnCancel.disabled = false;
+        } else if (state.isPaused) {
+          btnToggleIcon.textContent = 'play_arrow';
+          btnToggleLabel.textContent = 'ادامه';
+          elStatus.textContent = 'متوقف شده';
+          btnCancel.disabled = false;
+        } else {
+          btnToggleIcon.textContent = 'play_arrow';
+          btnToggleLabel.textContent = 'شروع';
+          elStatus.textContent = 'آماده برای شروع';
+          btnCancel.disabled = true;
+        }
+
+        renderTimersGrid();
+      }
+
+      function handleCompletion() {
+        clearInterval(tickInterval);
+        tickInterval = null;
+        const finishedName = state.name;
+        state.isRunning = false;
+        state.isPaused = false;
+        state.endTime = null;
+        state.remainingSeconds = state.totalSeconds;
+        saveState();
+        updateUI();
+
+        completedTimerName.textContent = `تایمر: ${finishedName}`;
+        completionModal.classList.remove('hidden');
+        completionModal.classList.add('flex');
+      }
+
+      function startTicking() {
+        if (tickInterval) clearInterval(tickInterval);
+        tickInterval = setInterval(() => {
+          if (!state.isRunning || !state.endTime) return;
+          const remaining = Math.ceil((state.endTime - Date.now()) / 1000);
+          if (remaining <= 0) {
+            handleCompletion();
+          } else {
+            state.remainingSeconds = remaining;
+            updateUI();
+          }
+        }, 250);
+      }
+
+      btnToggle.addEventListener('click', () => {
+        if (state.isRunning) {
+          // Pause
+          const remaining = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
+          state.isRunning = false;
+          state.isPaused = true;
+          state.remainingSeconds = remaining;
+          state.endTime = null;
+          clearInterval(tickInterval);
+          tickInterval = null;
+        } else {
+          // Start or Resume
+          state.isRunning = true;
+          state.isPaused = false;
+          state.endTime = Date.now() + state.remainingSeconds * 1000;
+          startTicking();
+        }
+        saveState();
+        updateUI();
+      });
+
+      btnCancel.addEventListener('click', () => {
+        clearInterval(tickInterval);
+        tickInterval = null;
+        state.isRunning = false;
+        state.isPaused = false;
+        state.endTime = null;
+        state.remainingSeconds = state.totalSeconds;
+        saveState();
+        updateUI();
+      });
+
+      function selectTimer(timer) {
+        clearInterval(tickInterval);
+        tickInterval = null;
+        state = {
+          activeId: timer.id,
+          name: timer.name,
+          totalSeconds: timer.seconds,
+          remainingSeconds: timer.seconds,
+          isRunning: false,
+          isPaused: false,
+          endTime: null
+        };
+        saveState();
+        updateUI();
+      }
+
+      function deleteCustomTimer(id, e) {
+        e.stopPropagation();
+        customTimers = customTimers.filter((t) => t.id !== id);
+        saveCustomTimers();
+        if (state.activeId === id) {
+          selectTimer(DEFAULT_PRESETS[7]); // fallback to تمرکز
+        } else {
+          renderTimersGrid();
+        }
+      }
+
+      function renderTimersGrid() {
+        const allTimers = [...customTimers, ...DEFAULT_PRESETS];
+        elGrid.innerHTML = '';
+
+        allTimers.forEach((timer) => {
+          const isActive = state.activeId === timer.id;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `relative text-right p-3 rounded-xl border transition-all duration-200 active:scale-95 flex flex-col justify-between gap-2 ${
+            isActive
+              ? 'bg-surface-container-high border-primary-container arcane-glow-gold'
+              : 'bg-surface-container border-outline-variant/50 hover:bg-surface-container-high'
+          }`;
+
+          card.addEventListener('click', () => selectTimer(timer));
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between w-full';
+
+          const iconSpan = document.createElement('span');
+          iconSpan.className = `material-symbols-outlined text-[20px] ${isActive ? 'text-primary' : 'text-secondary'}`;
+          iconSpan.setAttribute('data-icon', timer.icon || 'timer');
+          iconSpan.textContent = timer.icon || 'timer';
+          topRow.appendChild(iconSpan);
+
+          if (timer.isCustom) {
+            const delBtn = document.createElement('span');
+            delBtn.className = 'material-symbols-outlined text-[16px] text-on-surface-variant hover:text-error p-0.5 rounded';
+            delBtn.setAttribute('data-icon', 'delete');
+            delBtn.textContent = 'delete';
+            delBtn.title = 'حذف تایمر';
+            delBtn.addEventListener('click', (e) => deleteCustomTimer(timer.id, e));
+            topRow.appendChild(delBtn);
+          }
+
+          const infoDiv = document.createElement('div');
+          const titleEl = document.createElement('div');
+          titleEl.className = `font-label-lg text-label-lg truncate ${isActive ? 'text-primary' : 'text-on-surface'}`;
+          titleEl.textContent = timer.name;
+
+          const durEl = document.createElement('div');
+          durEl.className = 'font-body-sm text-body-sm text-on-surface-variant mt-0.5';
+          durEl.textContent = formatDurationLabel(timer.seconds);
+
+          infoDiv.appendChild(titleEl);
+          infoDiv.appendChild(durEl);
+
+          card.appendChild(topRow);
+          card.appendChild(infoDiv);
+          elGrid.appendChild(card);
+        });
+      }
+
+      // Create Modal Handlers
+      btnOpenCreate.addEventListener('click', () => {
+        createError.classList.add('hidden');
+        createModal.classList.remove('hidden');
+        createModal.classList.add('flex');
+      });
+
+      btnCloseCreate.addEventListener('click', () => {
+        createModal.classList.add('hidden');
+        createModal.classList.remove('flex');
+      });
+
+      createForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('custom-name').value.trim();
+        const hrs = parseInt(document.getElementById('custom-hours').value, 10) || 0;
+        const mins = parseInt(document.getElementById('custom-minutes').value, 10) || 0;
+        const totalSeconds = (hrs * 3600) + (mins * 60);
+
+        if (!name || totalSeconds < 60) {
+          createError.classList.remove('hidden');
+          return;
+        }
+
+        const newTimer = {
+          id: 'custom-' + Date.now(),
+          name,
+          seconds: totalSeconds,
+          icon: 'auto_awesome',
+          isCustom: true
+        };
+
+        customTimers.unshift(newTimer);
+        saveCustomTimers();
+        selectTimer(newTimer);
+
+        createForm.reset();
+        document.getElementById('custom-minutes').value = '20';
+        createModal.classList.add('hidden');
+        createModal.classList.remove('flex');
+      });
+
+      btnCloseCompletion.addEventListener('click', () => {
+        completionModal.classList.add('hidden');
+        completionModal.classList.remove('flex');
+      });
+
+      // Initialize on load (check if timer was running or already finished while away)
+      if (state.isRunning && state.endTime) {
+        const remaining = Math.ceil((state.endTime - Date.now()) / 1000);
+        if (remaining <= 0) {
+          handleCompletion();
+        } else {
+          state.remainingSeconds = remaining;
+          updateUI();
+          startTicking();
+        }
+      } else {
+        updateUI();
+      }
+    })();
+  </script>
+</body></html>

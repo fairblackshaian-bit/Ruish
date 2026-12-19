@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="fa"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>LIFE QUEST - فروشگاه جایزه</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#ffe0dd",
+            "surface-container-low": "#1d192b",
+            "on-primary": "#3f2e00",
+            "on-surface": "#e7dff9",
+            "on-error-container": "#ffdad6",
+            "on-tertiary-container": "#ac0c1c",
+            "on-background": "#e7dff9",
+            "secondary": "#4edea3",
+            "tertiary-container": "#ffbab4",
+            "secondary-fixed": "#6ffbbe",
+            "on-tertiary": "#68000a",
+            "on-primary-fixed": "#251a00",
+            "on-tertiary-fixed-variant": "#930013",
+            "on-tertiary-fixed": "#410004",
+            "tertiary-fixed": "#ffdad7",
+            "on-surface-variant": "#d2c5b0",
+            "on-secondary-fixed": "#002113",
+            "primary": "#ffe4af",
+            "surface-container": "#211d2f",
+            "surface-tint": "#f0c04d",
+            "error-container": "#93000a",
+            "tertiary-fixed-dim": "#ffb3ad",
+            "surface-container-highest": "#373246",
+            "surface-container-high": "#2c273a",
+            "error": "#ffb4ab",
+            "on-secondary": "#003824",
+            "on-primary-container": "#6d5100",
+            "secondary-container": "#00a572",
+            "surface-bright": "#3b364a",
+            "outline-variant": "#4e4635",
+            "on-primary-fixed-variant": "#5b4300",
+            "background": "#151123",
+            "surface-variant": "#373246",
+            "primary-container": "#f5c451",
+            "on-secondary-container": "#00311f",
+            "primary-fixed": "#ffdf9d",
+            "inverse-on-surface": "#322e41",
+            "inverse-primary": "#785a00",
+            "on-error": "#690005",
+            "secondary-fixed-dim": "#4edea3",
+            "surface": "#151123",
+            "on-secondary-fixed-variant": "#005236",
+            "surface-container-lowest": "#0f0b1d",
+            "primary-fixed-dim": "#f0c04d",
+            "outline": "#9b8f7c",
+            "inverse-surface": "#e7dff9",
+            "surface-dim": "#151123"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "0.75rem",
+            "margin": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "timer-display": ["Vazirmatn"],
+            "body-lg": ["Vazirmatn"],
+            "headline-sm": ["Vazirmatn"],
+            "body-sm": ["Vazirmatn"],
+            "body-md": ["Vazirmatn"],
+            "label-md": ["Vazirmatn"],
+            "headline-lg": ["Vazirmatn"],
+            "label-lg": ["Vazirmatn"],
+            "headline-md": ["Vazirmatn"],
+            "label-sm": ["Vazirmatn"]
+          },
+          "fontSize": {
+            "timer-display": ["40px", { "lineHeight": "48px", "fontWeight": "800" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-lg": ["28px", { "lineHeight": "38px", "fontWeight": "800" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-md": ["22px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "14px", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .arcane-glow-gold {
+      box-shadow: 0 0 20px rgba(245, 196, 81, 0.22);
+    }
+    .arcane-glow-emerald {
+      box-shadow: 0 0 16px rgba(78, 222, 163, 0.25);
+    }
+    @keyframes purchasePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.04); box-shadow: 0 0 28px rgba(245, 196, 81, 0.55); }
+      100% { transform: scale(1); }
+    }
+    .animate-purchase {
+      animation: purchasePop 0.45s ease-out;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translateY(16px) scale(0.95); }
+      15% { opacity: 1; transform: translateY(0) scale(1); }
+      85% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-10px) scale(0.95); }
+    }
+    .toast-animate {
+      animation: floatUp 2.6s ease-in-out forwards;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 flex justify-between items-center w-full px-4 py-3 bg-surface-container-low dark:bg-surface-container-low shadow-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container-high shrink-0">
+<img alt="آواتار قهرمان" class="w-full h-full object-cover" data-alt="A dark fantasy RPG hero portrait avatar wearing an ornate obsidian and gold hood, glowing emerald eyes, mysterious arcane lighting, digital illustration in a deep purple and gold color palette, high detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBx5ObNZC1fIYZNaVzPYnYdQKesbcAHoet1C6FajOM1V_Du8rL1_ybWOeMFfxzuE29aajgQPLQbhzyx-hfzdcv0GxMMFVO2kCMh7ePPhxZi2oo5q2tAtot_vIy2cLFoKb3guklI0oQVmHRQ__j9gdXe9I6OelMZ3CgTOGhpsAQZhFfgdUBKsoGAX2ap4ruke9IUGdXsd45ro3JZxPLTJN8Ewhx5q_Vf_D6gR6z9aK0M"/>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">آواتار قهرمان</span>
+<span class="font-headline-md text-headline-md text-primary dark:text-primary tracking-tight">LIFE QUEST</span>
+</div>
+</div>
+<button aria-label="نشان افتخار" class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary hover:bg-surface-container-high active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 pb-24 flex flex-col gap-5">
+<!-- Hero XP Balance Card -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container-low border border-outline-variant p-5 arcane-glow-gold">
+<div class="absolute -left-8 -top-8 w-32 h-32 rounded-full bg-primary-container/10 blur-2xl pointer-events-none"></div>
+<div class="flex items-center justify-between gap-4 relative z-10">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">موجودی XP قهرمان</span>
+<div class="flex items-baseline gap-2">
+<span class="font-timer-display text-timer-display text-primary" id="hero-xp-balance">۱٬۲۴۰</span>
+<span class="font-label-lg text-label-lg text-primary-fixed-dim">XP قابل خرج</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">با انجام مأموریت‌ها XP جمع کنید و جایزه بگیرید.</p>
+</div>
+<div class="w-16 h-16 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center shrink-0 arcane-glow-gold">
+<span class="material-symbols-outlined text-primary-container" data-icon="toll" style="font-size: 36px; font-variation-settings: 'FILL' 1;">toll</span>
+</div>
+</div>
+</section>
+<!-- Action Bar: Title + Custom Reward Button -->
+<section class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="storefront">storefront</span>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">فروشگاه جوایز</h1>
+</div>
+<button class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary active:scale-95 transition-all duration-200 arcane-glow-gold" id="open-custom-modal-btn" type="button">
+<span class="material-symbols-outlined" data-icon="add_circle" style="font-size: 18px;">add_circle</span>
+<span>ساخت جایزه اختصاصی</span>
+</button>
+</section>
+<!-- Rewards Grid (2-Column RPG Cards) -->
+<section class="grid grid-cols-2 gap-3" id="rewards-grid">
+<!-- Populated dynamically by JS -->
+</section>
+<!-- Purchase History Section -->
+<section class="flex flex-col gap-3 mt-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="history">history</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">تاریخچه خریدها</h2>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant" id="history-count">۰ خرید</span>
+</div>
+<div class="flex flex-col gap-2" id="purchase-history-list">
+<!-- Populated dynamically by JS -->
+</div>
+</section>
+</main>
+<!-- Custom Reward Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-4" id="custom-reward-modal">
+<div class="w-full max-w-sm rounded-xl bg-surface-container-low border border-outline-variant p-5 flex flex-col gap-4 shadow-2xl">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-primary">ساخت جایزه اختصاصی</h3>
+<button class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface active:scale-95 transition-all" id="close-modal-btn" type="button">
+<span class="material-symbols-outlined" data-icon="close" style="font-size: 20px;">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-3.5" id="custom-reward-form">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant" for="reward-name">نام جایزه</label>
+<input class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md px-3 py-2 focus:border-primary-container focus:ring-0 outline-none" id="reward-name" placeholder="مثلاً: سفارش پیتزا" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant" for="reward-desc">توضیحات کوتاه</label>
+<input class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md px-3 py-2 focus:border-primary-container focus:ring-0 outline-none" id="reward-desc" placeholder="مثلاً: یک وعده شام ویژه بعد از هفته سخت" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface-variant" for="reward-price">قیمت (XP)</label>
+<input class="w-full rounded-lg bg-surface-container-lowest border border-outline-variant text-on-surface font-body-md text-body-md px-3 py-2 focus:border-primary-container focus:ring-0 outline-none" id="reward-price" min="10" placeholder="مثلاً: ۲۵۰" required="" step="10" type="number"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface-variant">انتخاب آیکون</span>
+<div class="grid grid-cols-4 gap-2" id="icon-picker">
+<button class="icon-choice active-icon-choice flex items-center justify-center p-2.5 rounded-lg bg-surface-container-high border border-primary-container text-primary" data-choice="sports_esports" type="button">
+<span class="material-symbols-outlined" data-icon="sports_esports">sports_esports</span>
+</button>
+<button class="icon-choice flex items-center justify-center p-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant" data-choice="movie" type="button">
+<span class="material-symbols-outlined" data-icon="movie">movie</span>
+</button>
+<button class="icon-choice flex items-center justify-center p-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant" data-choice="fastfood" type="button">
+<span class="material-symbols-outlined" data-icon="fastfood">fastfood</span>
+</button>
+<button class="icon-choice flex items-center justify-center p-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant" data-choice="redeem" type="button">
+<span class="material-symbols-outlined" data-icon="redeem">redeem</span>
+</button>
+<button class="icon-choice flex items-center justify-center p-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant" data-choice="local_cafe" type="button">
+<span class="material-symbols-outlined" data-icon="local_cafe">local_cafe</span>
+</button>
+<button class="icon-choice flex items-center justify-center p-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant" data-choice="headphones" type="button">
+<span class="material-symbols-outlined" data-icon="headphones">headphones</span>
+</button>
+<button class="icon-choice flex items-center justify-center p-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant" data-choice="auto_stories" type="button">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+</button>
+<button class="icon-choice flex items-center justify-center p-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant" data-choice="flight" type="button">
+<span class="material-symbols-outlined" data-icon="flight">flight</span>
+</button>
+</div>
+</div>
+<button class="w-full mt-2 py-2.5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg hover:bg-primary active:scale-95 transition-all duration-200 arcane-glow-gold" type="submit">
+          افزودن به فروشگاه
+        </button>
+</form>
+</div>
+</div>
+<!-- Purchase Toast Container -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none" id="toast-container"></div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface-container-low dark:bg-surface-container-low shadow-2xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#dashboard">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-sm text-label-sm mt-0.5">داشبورد</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#quests">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-sm text-label-sm mt-0.5">مأموریت‌ها</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#timer">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="font-label-sm text-label-sm mt-0.5">تایمر</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-surface-container-high dark:bg-surface-container-high text-primary dark:text-primary rounded-xl px-3 py-1.5 active:scale-95 transition-all duration-200" href="#shop">
+<span class="material-symbols-outlined" data-icon="storefront" style="font-variation-settings: 'FILL' 1;">storefront</span>
+<span class="font-label-sm text-label-sm mt-0.5">فروشگاه</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-3 py-1.5 hover:bg-surface-container dark:hover:bg-surface-container hover:text-on-surface dark:hover:text-on-surface rounded-xl active:scale-95 transition-all duration-200" href="#stats">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-sm text-label-sm mt-0.5">آمار</span>
+</a>
+</nav>
+<script>
+    (function () {
+      const STORAGE_KEYS = {
+        XP: 'lifequest_hero_xp',
+        CUSTOM_REWARDS: 'lifequest_custom_rewards',
+        HISTORY: 'lifequest_purchase_history'
+      };
+
+      const DEFAULT_REWARDS = [
+        { id: 'def-1', name: 'یک ساعت بازی', desc: 'استراحت و بازی ویدیویی بدون عذاب وجدان', price: 100, icon: 'sports_esports', isCustom: false },
+        { id: 'def-2', name: 'تماشای فیلم', desc: 'تماشای یک فیلم یا اپیزود سریال محبوب', price: 200, icon: 'movie', isCustom: false },
+        { id: 'def-3', name: 'خرید یک خوراکی موردعلاقه', desc: 'جایزه خوشمزه برای تجدید قوا', price: 300, icon: 'fastfood', isCustom: false },
+        { id: 'def-4', name: 'خرید یک جایزه بزرگ', desc: 'یک پاداش ویژه برای دستاوردهای بزرگ', price: 500, icon: 'redeem', isCustom: false }
+      ];
+
+      let heroXP = parseInt(localStorage.getItem(STORAGE_KEYS.XP), 10);
+      if (isNaN(heroXP)) {
+        heroXP = 1240;
+        localStorage.setItem(STORAGE_KEYS.XP, heroXP);
+      }
+
+      let customRewards = [];
+      try {
+        customRewards = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_REWARDS)) || [];
+      } catch (e) {
+        customRewards = [];
+      }
+
+      let purchaseHistory = [];
+      try {
+        purchaseHistory = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY)) || [];
+      } catch (e) {
+        purchaseHistory = [];
+      }
+
+      let selectedIcon = 'sports_esports';
+
+      const xpBalanceEl = document.getElementById('hero-xp-balance');
+      const rewardsGridEl = document.getElementById('rewards-grid');
+      const historyListEl = document.getElementById('purchase-history-list');
+      const historyCountEl = document.getElementById('history-count');
+      const modalEl = document.getElementById('custom-reward-modal');
+      const openModalBtn = document.getElementById('open-custom-modal-btn');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const customForm = document.getElementById('custom-reward-form');
+      const toastContainer = document.getElementById('toast-container');
+
+      function toPersianNum(num) {
+        return Number(num).toLocaleString('fa-IR');
+      }
+
+      function showToast(message, isSuccess = true) {
+        const toast = document.createElement('div');
+        toast.className = `toast-animate flex items-center gap-2 px-4 py-2.5 rounded-xl border shadow-xl font-label-md text-label-md whitespace-nowrap ${
+          isSuccess
+            ? 'bg-surface-container-high border-secondary text-secondary arcane-glow-emerald'
+            : 'bg-error-container border-error text-on-error-container'
+        }`;
+        toast.innerHTML = `
+          <span class="material-symbols-outlined" style="font-size: 18px;">${isSuccess ? 'auto_awesome' : 'error'}</span>
+          <span>${message}</span>
+        `;
+        toastContainer.innerHTML = '';
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+          if (toast.parentNode) toast.remove();
+        }, 2700);
+      }
+
+      function renderXP() {
+        xpBalanceEl.textContent = toPersianNum(heroXP);
+      }
+
+      function renderRewards() {
+        const allRewards = [...DEFAULT_REWARDS, ...customRewards];
+        rewardsGridEl.innerHTML = '';
+
+        allRewards.forEach((reward) => {
+          const canAfford = heroXP >= reward.price;
+          const card = document.createElement('article');
+          card.id = `card-${reward.id}`;
+          card.className = `flex flex-col justify-between gap-3 p-3.5 rounded-xl bg-surface-container-low border transition-all duration-200 ${
+            canAfford ? 'border-outline-variant hover:border-primary-container' : 'border-outline-variant/50 opacity-85'
+          }`;
+
+          card.innerHTML = `
+            <div class="flex flex-col gap-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="w-11 h-11 rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                  <span class="material-symbols-outlined" style="font-size: 24px;">${reward.icon}</span>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high border border-outline-variant font-label-sm text-label-sm text-primary">
+                  <span>${toPersianNum(reward.price)} XP</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug">${reward.name}</h3>
+                <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">${reward.desc || 'جایزه اختصاصی قهرمان'}</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-1.5 pt-1">
+              ${
+                canAfford
+                  ? `<button type="button" data-buy-id="${reward.id}" class="buy-btn w-full py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary active:scale-95 transition-all duration-200">خرید جایزه</button>`
+                  : `<button type="button" disabled class="w-full py-2 rounded-lg bg-surface-container text-error font-label-md text-label-md border border-error/30 cursor-not-allowed">XP کافی نیست</button>`
+              }
+            </div>
+          `;
+
+          rewardsGridEl.appendChild(card);
+        });
+
+        document.querySelectorAll('.buy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-buy-id');
+            handlePurchase(id);
+          });
+        });
+      }
+
+      function handlePurchase(rewardId) {
+        const allRewards = [...DEFAULT_REWARDS, ...customRewards];
+        const reward = allRewards.find((r) => r.id === rewardId);
+        if (!reward) return;
+
+        if (heroXP < reward.price) {
+          showToast('XP کافی برای خرید این جایزه ندارید!', false);
+          return;
+        }
+
+        heroXP -= reward.price;
+        localStorage.setItem(STORAGE_KEYS.XP, heroXP);
+
+        const now = new Date();
+        const formattedDate = now.toLocaleDateString('fa-IR', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        purchaseHistory.unshift({
+          name: reward.name,
+          price: reward.price,
+          icon: reward.icon,
+          date: formattedDate
+        });
+        localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(purchaseHistory));
+
+        const cardEl = document.getElementById(`card-${rewardId}`);
+        if (cardEl) {
+          cardEl.classList.add('animate-purchase');
+        }
+
+        showToast(`جایزه «${reward.name}» با موفقیت خریداری شد!`, true);
+
+        setTimeout(() => {
+          renderXP();
+          renderRewards();
+          renderHistory();
+        }, 350);
+      }
+
+      function renderHistory() {
+        historyCountEl.textContent = `${toPersianNum(purchaseHistory.length)} خرید`;
+
+        if (purchaseHistory.length === 0) {
+          historyListEl.innerHTML = `
+            <div class="rounded-xl bg-surface-container-low border border-outline-variant/60 p-4 text-center">
+              <p class="font-body-sm text-body-sm text-on-surface-variant">هنوز جایزه‌ای خریداری نشده است.</p>
+            </div>
+          `;
+          return;
+        }
+
+        historyListEl.innerHTML = '';
+        purchaseHistory.forEach((item) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant';
+          row.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary shrink-0">
+                <span class="material-symbols-outlined" style="font-size: 20px;">${item.icon || 'redeem'}</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label-lg text-label-lg text-on-surface truncate">${item.name}</span>
+                <span class="font-body-sm text-body-sm text-on-surface-variant">${item.date}</span>
+              </div>
+            </div>
+            <span class="font-label-md text-label-md text-primary shrink-0">-${toPersianNum(item.price)} XP</span>
+          `;
+          historyListEl.appendChild(row);
+        });
+      }
+
+      // Modal Controls
+      openModalBtn.addEventListener('click', () => {
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+      });
+
+      closeModalBtn.addEventListener('click', () => {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+      });
+
+      modalEl.addEventListener('click', (e) => {
+        if (e.target === modalEl) {
+          modalEl.classList.add('hidden');
+          modalEl.classList.remove('flex');
+        }
+      });
+
+      document.querySelectorAll('.icon-choice').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.icon-choice').forEach((b) => {
+            b.className = 'icon-choice flex items-center justify-center p-2.5 rounded-lg bg-surface-container border border-outline-variant text-on-surface-variant';
+          });
+          btn.className = 'icon-choice active-icon-choice flex items-center justify-center p-2.5 rounded-lg bg-surface-container-high border border-primary-container text-primary';
+          selectedIcon = btn.getAttribute('data-choice');
+        });
+      });
+
+      customForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reward-name').value.trim();
+        const desc = document.getElementById('reward-desc').value.trim();
+        const price = parseInt(document.getElementById('reward-price').value, 10);
+
+        if (!name || isNaN(price) || price < 10) return;
+
+        const newReward = {
+          id: 'cust-' + Date.now(),
+          name,
+          desc: desc || 'جایزه اختصاصی ساخته شده توسط قهرمان',
+          price,
+          icon: selectedIcon,
+          isCustom: true
+        };
+
+        customRewards.push(newReward);
+        localStorage.setItem(STORAGE_KEYS.CUSTOM_REWARDS, JSON.stringify(customRewards));
+
+        customForm.reset();
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+
+        renderRewards();
+        showToast(`جایزه «${name}» به فروشگاه اضافه شد!`, true);
+      });
+
+      // Initial Render
+      renderXP();
+      renderRewards();
+      renderHistory();
+    })();
+  </script>
+</body></html>
