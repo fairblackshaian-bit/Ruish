@@ -1,5 +1,4 @@
-import 
-com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
 
 plugins {
     alias(libs.plugins.android.application)
@@ -11,6 +10,7 @@ plugins {
 
 android {
     namespace = "com.example"
+
     compileSdk {
         version = release(37) {
             minorApiLevel = 0
@@ -24,37 +24,25 @@ android {
         versionCode = 2
         versionName = "2.0"
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    signingConfigs {
-        create("release") {
-            val keystorePath = System.getenv("KEYSTORE_PATH")
-                ?: "${rootDir}/my-upload-key.jks"
-            storeFile = file(keystorePath)
-            storePassword = System.getenv("STORE_PASSWORD")
-            keyAlias = "upload"
-            keyPassword = System.getenv("KEY_PASSWORD")
-        }
+        testInstrumentationRunner =
+            "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
             isCrunchPngs = false
             isMinifyEnabled = false
+
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("release")
         }
 
-create("debugConfig") {
-    storeFile = file("${rootDir}/debug.keystore")
-    storePassword = "android"
-    keyAlias = "androiddebugkey"
-    keyPassword = "android"
-}
+        debug {
+            isMinifyEnabled = false
+            isDebuggable = true
+        }
     }
 
     compileOptions {
@@ -86,12 +74,14 @@ secrets {
 }
 
 googleServices {
-    missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN
+    missingGoogleServicesStrategy =
+        MissingGoogleServicesStrategy.WARN
 }
 
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(platform(libs.firebase.bom))
+
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material.icons.core)
     implementation(libs.androidx.compose.material.icons.extended)
@@ -129,7 +119,8 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.runner)
-debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     "ksp"(libs.androidx.room.compiler)
