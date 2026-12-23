@@ -49,9 +49,12 @@ android {
             signingConfig = signingConfigs.getByName("release")
         }
 
-        debug {
-            isDebuggable = true
-        }
+create("debugConfig") {
+    storeFile = file("${rootDir}/debug.keystore")
+    storePassword = "android"
+    keyAlias = "androiddebugkey"
+    keyPassword = "android"
+}
     }
 
     compileOptions {
